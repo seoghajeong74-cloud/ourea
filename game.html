@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5a2a4a">
+<title>Ouréa 윈터 세일 러시 — 오레를 잡아라!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ✏️ 색을 바꾸고 싶으면 여기만 고치세요
+   ============================================================ */
+:root{
+  --wine:#5a2a4a;      /* 진한 배경 */
+  --brand:#b5568f;     /* 브랜드 메인 */
+  --rose:#e9a8c8;      /* 보조 핑크 */
+  --cream:#fff7f0;     /* 크림 */
+  --gold:#f2c14e;      /* 골드 */
+  --ink:#3b2a3f;       /* 글자 */
+  --mint:#9fd8cf;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Gowun Dodum",-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #8a3f6c 0%, transparent 60%),
+    linear-gradient(180deg,#4a2240 0%, #2e1630 100%);
+  display:flex;justify-content:center;overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none;
+}
+.fun{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+
+/* 눈 내리는 배경 */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+
+.app{position:relative;z-index:1;width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;
+  padding:0 14px calc(12px + env(safe-area-inset-bottom))}
+
+/* 가게 차양 */
+.awning{margin:0 -14px;position:relative}
+.awning .stripes{height:30px;background:repeating-linear-gradient(90deg,var(--brand) 0 28px,var(--cream) 28px 56px);
+  box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.awning .scallop{height:12px;background:
+  radial-gradient(circle at 14px 0,var(--brand) 13px,transparent 14px) 0 0/56px 12px repeat-x,
+  radial-gradient(circle at 42px 0,var(--cream) 13px,transparent 14px) 0 0/56px 12px repeat-x}
+.sign{text-align:center;margin-top:4px;color:var(--cream)}
+.sign .logo{font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:2px;font-style:italic}
+.sign .sub{font-size:12px;letter-spacing:3px;opacity:.75;margin-top:-2px}
+
+/* HUD */
+.hud{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;margin-top:8px}
+.chip{background:rgba(255,247,240,.95);border-radius:16px;padding:6px 8px;text-align:center;
+  box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.chip small{display:block;font-size:11px;opacity:.6}
+.chip b{font-family:"Jua",sans-serif;font-weight:400;font-size:24px;display:inline-block;line-height:1.1}
+.chip b.bump{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.35);color:var(--brand)}}
+.timebar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:8px}
+.timebar i{display:block;height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .2s linear}
+.timebar.hurry i{background:linear-gradient(90deg,#ff6b6b,#ffb36b)}
+.status{display:flex;justify-content:space-between;align-items:center;height:28px;margin-top:6px;color:var(--cream);font-size:14px}
+.combo-badge{font-family:"Jua",sans-serif;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.12);transition:.2s}
+.combo-badge.on{background:var(--gold);color:var(--ink);transform:scale(1.05)}
+.effects{display:flex;gap:6px}
+.eff{font-family:"Jua",sans-serif;font-size:13px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.15)}
+.eff.fever{background:linear-gradient(90deg,#ffd36b,#ff9ac6);color:var(--ink)}
+.eff.slow{background:var(--mint);color:var(--ink)}
+
+/* 피팅룸 보드 */
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;margin-top:4px;
+  background:linear-gradient(180deg,#f7e7dc,#ecd3c4);border-radius:22px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.35);transition:box-shadow .3s}
+.board.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+body.fever .board{box-shadow:0 0 0 4px var(--gold),0 0 30px 6px rgba(242,193,78,.7);animation:feverglow .6s infinite alternate}
+@keyframes feverglow{to{box-shadow:0 0 0 4px #ff9ac6,0 0 34px 10px rgba(255,154,198,.7)}}
+
+.booth{position:relative;aspect-ratio:4/5;border-radius:14px 14px 8px 8px;overflow:hidden;cursor:pointer;
+  background:
+    radial-gradient(60% 40% at 50% 30%,rgba(255,255,255,.7),transparent 70%),
+    linear-gradient(180deg,#fff3e6 0%,#f4dccb 75%,#d9b8a3 75.5%,#cfa992 100%);
+  box-shadow:inset 0 0 0 3px #c99a7f}
+.booth .mirror{position:absolute;left:30%;top:14%;width:40%;height:46%;border-radius:40% 40% 8px 8px;
+  background:linear-gradient(135deg,#e8f3f6,#c9dde4 60%,#eef7f9);box-shadow:0 0 0 3px #d8b48a;opacity:.85}
+.booth .rod{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(180deg,#f7d98a,#c99a3a);z-index:4}
+.booth .num{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:5;font-family:"Jua",sans-serif;
+  font-size:11px;color:#fff;background:var(--wine);padding:0 7px;border-radius:99px;opacity:.85}
+.pop{position:absolute;left:4%;width:92%;bottom:0;z-index:2;transform:translateY(105%);
+  transition:transform .17s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
+.pop svg{display:block;width:100%;height:auto}
+.booth.up .pop{transform:translateY(4%)}
+.booth.hit .pop{animation:squash .26s forwards}
+@keyframes squash{0%{transform:translateY(4%) scale(1)}40%{transform:translateY(8%) scale(1.12,.85)}100%{transform:translateY(105%) scale(.9)}}
+.curtain{position:absolute;top:6px;bottom:0;width:53%;z-index:3;transition:transform .18s ease-out;
+  background:repeating-linear-gradient(90deg,#b5568f 0 9px,#9c4479 9px 13px,#c96aa1 13px 18px);
+  box-shadow:inset 0 -10px 12px rgba(0,0,0,.15)}
+.curtain.l{left:0;border-radius:0 0 40% 0}
+.curtain.r{right:0;border-radius:0 0 0 40%}
+.booth.up .curtain.l{transform:translateX(-86%)}
+.booth.up .curtain.r{transform:translateX(86%)}
+.face-hit{display:none}
+.booth.hit .face-hit{display:inline}
+.booth.hit .face-normal{display:none}
+
+/* 이펙트 */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.float{position:absolute;transform:translate(-50%,-50%);font-family:"Jua",sans-serif;font-size:26px;
+  text-shadow:0 2px 0 #fff,0 0 8px rgba(255,255,255,.8);animation:floatup .8s forwards;white-space:nowrap}
+@keyframes floatup{0%{transform:translate(-50%,-30%) scale(.6)}20%{transform:translate(-50%,-60%) scale(1.15)}100%{transform:translate(-50%,-160%) scale(1);opacity:0}}
+.particle{position:absolute;font-size:16px;animation:burst .7s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0}}
+.banner{position:fixed;left:50%;top:42%;z-index:25;transform:translate(-50%,-50%);pointer-events:none;
+  font-family:"Jua",sans-serif;font-size:34px;color:#fff;white-space:nowrap;
+  text-shadow:0 3px 0 var(--brand),0 0 18px rgba(0,0,0,.4);animation:bannerpop 1.1s forwards}
+@keyframes bannerpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}
+  30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+.flash{position:fixed;inset:0;z-index:19;pointer-events:none;animation:flash .3s forwards}
+@keyframes flash{from{opacity:.55}to{opacity:0}}
+
+/* 하단 */
+.bottom{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+button{font:inherit;border:0;cursor:pointer}
+.btn{font-family:"Jua",sans-serif;font-size:18px;border-radius:16px;padding:14px 18px;
+  box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.main{flex:1;background:linear-gradient(180deg,#d06aa6,var(--brand));color:#fff}
+.btn.sub{background:var(--cream);color:var(--ink)}
+.btn:disabled{opacity:.6}
+
+/* 오버레이 */
+.overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(46,22,48,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.overlay[hidden]{display:none}
+.card{width:100%;max-width:390px;max-height:100%;overflow:auto;background:var(--cream);border-radius:26px;
+  padding:20px 18px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:cardin .35s cubic-bezier(.3,1.4,.6,1)}
+@keyframes cardin{from{transform:translateY(30px) scale(.9);opacity:0}}
+.duo{display:flex;justify-content:center;gap:4px;margin:-4px 0 0}
+.duo div{width:96px}
+.title{font-family:"Jua",sans-serif;font-size:28px;margin:4px 0 2px;color:var(--wine)}
+.title em{font-style:normal;color:var(--brand)}
+.desc{font-size:14px;line-height:1.5;margin:0 0 10px;opacity:.85}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;margin-bottom:12px}
+.g{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:5px 7px;font-size:12.5px;line-height:1.25}
+.g .ic{width:34px;flex:none}
+.g b{font-family:"Jua",sans-serif;font-weight:400;font-size:14px;display:block}
+.pts-plus{color:#c0397a}.pts-minus{color:#d64545}.pts-eff{color:#2c8f84}
+.tips{font-size:12px;background:#fbe9f2;border-radius:12px;padding:8px 10px;margin-bottom:12px;line-height:1.6;text-align:left}
+.bestline{font-size:13px;opacity:.7;margin-top:8px}
+.count{font-family:"Jua",sans-serif;font-size:110px;color:#fff;text-shadow:0 6px 0 var(--brand);animation:countpop .6s}
+@keyframes countpop{from{transform:scale(2);opacity:0}}
+
+/* 영수증 */
+.receipt{background:#fff;max-width:340px;margin:0 auto;padding:18px 18px 22px;text-align:left;
+  font-family:"Courier New",monospace;font-size:13px;color:#333;position:relative;
+  -webkit-mask:radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) 0 0/16px 100% repeat-x;
+          mask:radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) 0 0/16px 100% repeat-x}
+.receipt .head{text-align:center;border-bottom:1px dashed #999;padding-bottom:8px;margin-bottom:8px}
+.receipt .head .logo{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--brand);letter-spacing:1px}
+.receipt .line{display:flex;justify-content:space-between;margin:3px 0}
+.receipt .sep{border-top:1px dashed #999;margin:8px 0}
+.receipt .total{font-size:18px;font-weight:700}
+.receipt .total span:last-child{color:var(--brand)}
+.newbest{text-align:center;font-family:"Jua",sans-serif;color:#e05a96;font-size:16px;margin-top:6px}
+.coupon{margin-top:10px;border:2px dashed var(--brand);border-radius:12px;padding:10px;text-align:center;
+  background:linear-gradient(135deg,#fff,#fdeef6);font-family:"Gowun Dodum",sans-serif}
+.coupon .tier{font-family:"Jua",sans-serif;font-size:13px;letter-spacing:3px;color:#fff;display:inline-block;padding:1px 10px;border-radius:99px}
+.coupon .ctitle{font-family:"Jua",sans-serif;font-size:21px;margin:6px 0 2px;color:var(--wine)}
+.coupon .code{font-family:"Courier New",monospace;font-weight:700;letter-spacing:2px}
+.coupon .notice{font-size:11px;opacity:.6;margin-top:4px}
+.barcode{height:38px;margin:12px auto 2px;width:85%}
+.thanks{text-align:center;font-size:11px;opacity:.6}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.qrbox{background:#fff;border-radius:18px;padding:12px;margin:10px auto;width:min(260px,80%)}
+.qrbox img{display:block;width:100%;image-rendering:pixelated}
+.qrurl{font-size:12px;word-break:break-all;opacity:.7;margin:4px 0 10px}
+.rankbox{background:#fff;border-radius:18px;padding:14px;margin-top:12px;text-align:left}
+.rankbox h4{margin:0 0 8px;font-family:"Jua",sans-serif;font-weight:400;font-size:18px;color:var(--wine);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rankbox h4 small{font-family:"Gowun Dodum",sans-serif;font-size:11px;opacity:.6}
+.rankform{display:flex;gap:6px;margin-bottom:10px}
+.rankform input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #ecd3c4;outline:none}
+.rankform input:focus{border-color:var(--brand)}
+.rankform .btn{font-size:15px;padding:10px 14px}
+.ranklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ranklist li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:#fbf3ee}
+.ranklist li.me{background:#fde3f0;font-weight:700}
+.ranklist .no{font-family:"Jua",sans-serif;text-align:center;color:var(--brand)}
+.ranklist .sc{font-family:"Jua",sans-serif}
+.rankmsg{font-size:12px;opacity:.7;margin-top:8px;line-height:1.5}
+footer{position:relative;z-index:1;text-align:center;font-size:10.5px;color:rgba(255,247,240,.45);margin-top:6px}
+@media (max-height:700px){.sign .logo{font-size:21px}.hud{margin-top:4px}.chip b{font-size:20px}.board{gap:7px;padding:9px}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div id="fx"></div>
+
+<div class="app">
+  <div class="awning"><div class="stripes"></div><div class="scallop"></div></div>
+  <a href="index.html" style="position:absolute;left:10px;top:3px;z-index:5;font-family:'Jua',sans-serif;font-size:13px;line-height:1;color:#fff;background:var(--wine);padding:5px 11px;border-radius:99px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.25)">← 쇼핑몰</a>
+  <div class="sign">
+    <div class="logo" id="logo">Ouréa</div>
+    <div class="sub">WINTER SALE · WEAR US, LOVE US</div>
+  </div>
+
+  <div class="hud">
+    <div class="chip"><small>점수</small><b id="score">0</b></div>
+    <div class="chip"><small>남은 시간</small><b id="time">30</b></div>
+    <div class="chip"><small>최고 기록</small><b id="best">0</b></div>
+  </div>
+  <div class="timebar" id="timebar"><i id="bar"></i></div>
+  <div class="status">
+    <span class="combo-badge" id="combo">COMBO 0</span>
+    <span class="effects" id="effects"></span>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <div class="bottom">
+    <button class="btn sub" id="muteBtn" aria-label="소리 켜기/끄기">🔊</button>
+    <button class="btn sub" id="qrBtn" aria-label="QR코드">📱QR</button>
+    <button class="btn sub" id="rankBtn" aria-label="순위표">🏆</button>
+    <button class="btn main" id="startBtn">오픈하기</button>
+  </div>
+  <footer>받은 쿠폰은 Ouréa 마이페이지 쿠폰함에 자동 저장돼요</footer>
+</div>
+
+<!-- 시작 화면 -->
+<div class="overlay" id="intro">
+  <div class="card">
+    <div class="duo"><div id="introOre"></div><div id="introRea"></div></div>
+    <div class="title">오레의 <em>윈터 세일</em> 러시!</div>
+    <p class="desc">피팅룸 커튼 사이로 손님이 튀어나와요.<br>30초 안에 최대한 많이 <b>터치해서 계산</b>해 주세요!</p>
+    <div class="guide" id="guide"></div>
+    <div class="tips">
+      🔥 <b>3번 연속</b> 맞히면 점수 ×2, <b>8번 연속</b>이면 ×3<br>
+      👆 빈 피팅룸을 누르면 콤보가 끊겨요<br>
+      ⏰ 10초마다 빨라지고, 마지막 5초는 <b>마감 세일</b>!<br>
+      🎁 20점 5% · 30점 10% · 50점 15% · 70점 20% · 90점 25% · 110점 30% 쿠폰
+    </div>
+    <button class="btn main" style="width:100%" id="introStart">매장 오픈! ✨</button>
+    <div class="bestline" id="introBest"></div>
+  </div>
+</div>
+
+<!-- 카운트다운 -->
+<div class="overlay" id="countdown" hidden style="background:rgba(46,22,48,.45)"><div class="count" id="countNum">3</div></div>
+
+<!-- 결과(영수증) -->
+<div class="overlay" id="result" hidden>
+  <div class="card" style="background:transparent;box-shadow:none;padding:0">
+    <div class="receipt" id="receipt"></div>
+    <div class="rankbox" id="rankBox">
+      <h4>🏆 순위표 <small id="rankMode"></small></h4>
+      <div class="rankform" id="rankForm">
+        <input id="nick" maxlength="10" placeholder="별명 (실명 X · 10자)" autocomplete="off">
+        <button class="btn main" id="rankSubmit" style="flex:none">등록</button>
+      </div>
+      <ol class="ranklist" id="rankList"></ol>
+      <div class="rankmsg" id="rankMsg"></div>
+    </div>
+    <div class="actions">
+      <button class="btn main" id="retryBtn">다시 하기</button>
+      <button class="btn sub" id="shareBtn">📱 친구에게 QR로 공유하기</button>
+      <button class="btn sub" id="homeBtn" hidden>🛍️ 쿠폰 쓰러 쇼핑몰 가기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 순위표 -->
+<div class="overlay" id="rankModal" hidden>
+  <div class="card">
+    <div class="title" style="font-size:24px">🏆 윈터세일 순위표</div>
+    <p class="desc" id="rankModalMode" style="margin:0 0 8px"></p>
+    <ol class="ranklist" id="rankModalList" style="text-align:left"></ol>
+    <button class="btn main" style="width:100%;margin-top:14px" id="rankClose">닫기</button>
+  </div>
+</div>
+
+<!-- QR코드 -->
+<div class="overlay" id="qrModal" hidden>
+  <div class="card">
+    <div class="title" style="font-size:24px">📱 QR로 같이 하기</div>
+    <div id="qrBody"></div>
+    <button class="btn main" style="width:100%" id="qrClose">닫기</button>
+  </div>
+</div>
+
+<script>
+/* 작은 QR코드 생성기 (바이트 모드, 오류정정 M, 버전 1~10) — 외부 라이브러리 없이 동작 */
+function makeQR(text){
+  const data=[...new TextEncoder().encode(text)];
+  const T={1:[16,10,[[1,16]]],2:[28,16,[[1,28]]],3:[44,26,[[1,44]]],4:[64,18,[[2,32]]],5:[86,24,[[2,43]]],
+    6:[108,16,[[4,27]]],7:[124,18,[[4,31]]],8:[154,22,[[2,38],[2,39]]],9:[182,22,[[3,36],[2,37]]],10:[216,26,[[4,43],[1,44]]]};
+  const AL={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  let ver=0;
+  for(let v=1;v<=10;v++){ const cc=v<10?8:16; if(4+cc+data.length*8<=T[v][0]*8){ver=v;break;} }
+  if(!ver) throw new Error("주소가 너무 길어요");
+  const [cap,ecLen,groups]=T[ver], size=ver*4+17;
+  // 비트열
+  const bits=[]; const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1);};
+  put(4,4); put(data.length,ver<10?8:16); data.forEach(b=>put(b,8));
+  put(0,Math.min(4,cap*8-bits.length)); while(bits.length%8)bits.push(0);
+  const cw=[]; for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];cw.push(b);}
+  for(let p=0;cw.length<cap;p++)cw.push(p%2?0x11:0xEC);
+  // 리드-솔로몬
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x;}return z&255;};
+  const div=new Array(ecLen).fill(0); div[ecLen-1]=1; let root=1;
+  for(let i=0;i<ecLen;i++){for(let j=0;j<ecLen;j++){div[j]=mul(div[j],root);if(j+1<ecLen)div[j]^=div[j+1];}root=mul(root,2);}
+  const rs=d=>{const r=new Array(ecLen).fill(0);for(const b of d){const f=b^r.shift();r.push(0);for(let i=0;i<ecLen;i++)r[i]^=mul(div[i],f);}return r;};
+  const blocks=[]; let k=0;
+  for(const [n,len] of groups)for(let i=0;i<n;i++){const d=cw.slice(k,k+len);k+=len;blocks.push({d,e:rs(d)});}
+  const fin=[]; const maxD=Math.max(...blocks.map(b=>b.d.length));
+  for(let i=0;i<maxD;i++)for(const b of blocks)if(i<b.d.length)fin.push(b.d[i]);
+  for(let i=0;i<ecLen;i++)for(const b of blocks)fin.push(b.e[i]);
+  // 기본 패턴
+  const M=[...Array(size)].map(()=>Array(size).fill(false)), F=[...Array(size)].map(()=>Array(size).fill(false));
+  const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true;};
+  for(let i=0;i<size;i++){set(6,i,i%2==0);set(i,6,i%2==0);}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=size||y>=size)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!=2&&d!=4);}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  const al=AL[ver];
+  for(const ay of al)for(const ax of al){
+    if((ax==6&&ay==6)||(ax==6&&ay==al[al.length-1])||(ay==6&&ax==al[al.length-1]))continue;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1);
+  }
+  const fmt=(mask)=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;const g=i=>((b>>>i)&1)==1;
+    for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true);};
+  fmt(0);
+  if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=ver<<12|r;
+    for(let i=0;i<18;i++){const bt=((b>>>i)&1)==1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bt);set(c,a,bt);}}
+  // 데이터 배치
+  let i=0;
+  for(let right=size-1;right>=1;right-=2){
+    if(right==6)right=5;
+    for(let v=0;v<size;v++)for(let j=0;j<2;j++){
+      const x=right-j, up=((right+1)&2)==0, y=up?size-1-v:v;
+      if(!F[y][x]&&i<fin.length*8){M[y][x]=((fin[i>>>3]>>>(7-(i&7)))&1)==1;i++;}
+    }
+  }
+  const MASKS=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,
+    (x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+  const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MASKS[m](x,y))M[y][x]=!M[y][x];};
+  const penalty=()=>{let p=0;
+    for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?M[b][a]:M[a][b],pv=t?M[b-1][a]:M[a][b-1];if(c==pv){run++;if(run==5)p+=3;else if(run>5)p++;}else run=1;}}
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])p+=3;}
+    const pat=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+    for(let t=0;t<2;t++)for(let a=0;a<size;a++)for(let b=0;b<=size-11;b++){let m1=true,m2=true;for(let q=0;q<11;q++){const c=(t?M[b+q][a]:M[a][b+q])?1:0;if(c!=pat[q])m1=false;if(c!=pat2[q])m2=false;}if(m1)p+=40;if(m2)p+=40;}
+    let dark=0;for(const r of M)for(const c of r)if(c)dark++;p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p;};
+  let best=0,bestP=Infinity;
+  for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bestP){bestP=p;best=m;}apply(m);}
+  apply(best);fmt(best);
+  return M;
+}
+/* QR을 SVG 문자열로 */
+function qrSVG(text,dark="#3b2a3f"){
+  const M=makeQR(text),n=M.length,q=4;let d="";
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x+q} ${y+q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+q*2} ${n+q*2}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="${dark}"/></svg>`;
+}
+</script>
+<script>
+/* ============================================================
+   ✏️ CONFIG — 내 사업에 맞게 이 부분만 고치면 됩니다
+   ============================================================ */
+const CONFIG = {
+  brandName: "Ouréa",
+  gameSeconds: 30,
+  homepageUrl: "index.html",
+  // 🏆 모두가 함께 보는 순위표: Firebase Realtime Database 주소를 넣으면 공유 순위표가 켜져요
+  // (예: "https://ourea-game-default-rtdb.asia-southeast1.firebasedatabase.app") · 비워 두면 이 기기 순위표만 보여요
+  rankDbUrl: "",   // 홈페이지 주소를 넣으면 결과 화면에 버튼이 생겨요 (예: "https://아이디.github.io/ourea/")
+  coupons: [         // 높은 점수부터
+    { min: 110, tier: "VIP",     pct:30, color:"#3b2a3f", title: "전 상품 30% 할인 (최대 20,000원)", code: "OUREA-VIP60" },
+    { min: 90, tier: "PLATINUM", pct:25, color:"#6f7f99", title: "전 상품 25% 할인 (최대 15,000원)", code: "OUREA-PLAT50" },
+    { min: 70, tier: "GOLD",     pct:20, color:"#d9a320", title: "전 상품 20% 할인 (최대 10,000원)", code: "OUREA-GOLD40" },
+    { min: 50, tier: "SILVER",   pct:15, color:"#9aa3ad", title: "전 상품 15% 할인 (최대 8,000원)",  code: "OUREA-SILVER30" },
+    { min: 30, tier: "BRONZE",   pct:10, color:"#b07a52", title: "전 상품 10% 할인 (최대 5,000원)",  code: "OUREA-BRONZE20" },
+    { min: 20, tier: "WELCOME",  pct:5,  color:"#c98f9e", title: "전 상품 5% 할인 (최대 3,000원)",   code: "OUREA-WELCOME20" },
+  ],
+};
+
+/* ============================================================
+   그림 (SVG)
+   ============================================================ */
+// 오레 — 갈색 양갈래 + 하트 머리끈 + 핑크 목도리 + 쇼핑백
+const ORE_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="oreHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a3c"/><stop offset="1" stop-color="#6b4430"/></linearGradient>
+    <linearGradient id="oreCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf5"/><stop offset="1" stop-color="#ead8e2"/></linearGradient>
+    <radialGradient id="oreSkin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff0e6"/><stop offset="1" stop-color="#fbd6c2"/></radialGradient>
+  </defs>
+  <g stroke="#5b3a2a" stroke-width="1.2">
+    <path d="M14 44 Q8 58 16 68 Q22 64 24 52 Z" fill="url(#oreHair)"/>
+    <path d="M86 44 Q92 58 84 68 Q78 64 76 52 Z" fill="url(#oreHair)"/>
+  </g>
+  <path d="M20 41 c-4 -5 -11 -2 -7 3 l7 5 l7 -5 c4 -5 -3 -8 -7 -3z" fill="#e05a96" stroke="#b83f78" stroke-width="1"/>
+  <path d="M80 41 c-4 -5 -11 -2 -7 3 l7 5 l7 -5 c4 -5 -3 -8 -7 -3z" fill="#e05a96" stroke="#b83f78" stroke-width="1"/>
+  <path d="M24 100 L27 79 Q30 69 42 68 L58 68 Q70 69 73 79 L76 100Z" fill="url(#oreCoat)" stroke="#d8bfcd" stroke-width="1.2"/>
+  <line x1="50" y1="76" x2="50" y2="100" stroke="#d9c3d1" stroke-width="1.4"/>
+  <circle cx="46" cy="85" r="1.7" fill="#b5568f"/><circle cx="46" cy="94" r="1.7" fill="#b5568f"/>
+  <path d="M30 77 L27 94" stroke="#f3e6ee" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="27" cy="96" r="5" fill="#e9a8c8" stroke="#c97fa6" stroke-width="1"/>
+  <path d="M70 77 L82 73" stroke="#f3e6ee" stroke-width="9" stroke-linecap="round"/>
+  <path d="M82 78 Q87 68 92 78" stroke="#3b2a3f" stroke-width="1.8" fill="none"/>
+  <rect x="77.5" y="77" width="19" height="18" rx="2.5" fill="#fff" stroke="#b5568f" stroke-width="2"/>
+  <path d="M87 85 c-2 -3 -6 -2 -4 1.5 l4 3.5 l4 -3.5 c2 -3.5 -2 -4.5 -4 -1.5z" fill="#e05a96"/>
+  <circle cx="87" cy="74" r="5.5" fill="#e9a8c8" stroke="#c97fa6" stroke-width="1"/>
+  <ellipse cx="50" cy="43" rx="21.5" ry="21" fill="url(#oreSkin)" stroke="#e8b9a2" stroke-width="1"/>
+  <path d="M28 44 Q26 19 50 18 Q74 19 72 44 Q68 32 60 30 Q56 36 50 31 Q44 36 40 30 Q32 32 28 44Z" fill="url(#oreHair)" stroke="#5b3a2a" stroke-width="1.2"/>
+  <path d="M40 24 Q46 21 52 22" stroke="#b07f5c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+  <rect x="32" y="60" width="36" height="11" rx="5.5" fill="#b5568f"/>
+  <path d="M39 61 v9 M46 61 v9 M53 61 v9 M60 61 v9" stroke="#d27aac" stroke-width="2.2"/>
+  <path d="M56 67 L63 67 L65 87 L57 87Z" fill="#b5568f"/>
+  <path d="M57.5 87 v3.5 M60 87 v3.5 M62.5 87 v3.5 M65 87 v3.5" stroke="#b5568f" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="35.5" cy="51" rx="4.5" ry="2.8" fill="#f19ac0" opacity=".7"/>
+  <ellipse cx="64.5" cy="51" rx="4.5" ry="2.8" fill="#f19ac0" opacity=".7"/>
+  <g class="face-normal">
+    <ellipse cx="42" cy="44" rx="3.3" ry="4.4" fill="#3b2a3f"/><ellipse cx="58" cy="44" rx="3.3" ry="4.4" fill="#3b2a3f"/>
+    <circle cx="43.3" cy="42.3" r="1.4" fill="#fff"/><circle cx="59.3" cy="42.3" r="1.4" fill="#fff"/>
+    <path d="M46 53 Q50 57.5 54 53" stroke="#c0466f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="face-hit">
+    <path d="M38.5 41.5 l7 5 M45.5 41.5 l-7 5 M54.5 41.5 l7 5 M61.5 41.5 l-7 5" stroke="#3b2a3f" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="50" cy="54.5" rx="3" ry="3.3" fill="#c0466f"/>
+  </g>
+</svg>`;
+
+// 레아 — 오레의 단짝. 니트 비니 + 짧은 단발 + 라벤더 목도리
+const REA_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="reaHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3328"/><stop offset="1" stop-color="#33231b"/></linearGradient>
+    <linearGradient id="reaCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6d8f"/><stop offset="1" stop-color="#46536f"/></linearGradient>
+    <radialGradient id="reaSkin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff0e6"/><stop offset="1" stop-color="#f6cdb6"/></radialGradient>
+  </defs>
+  <path d="M27 40 Q24 62 32 64 L68 64 Q76 62 73 40Z" fill="url(#reaHair)" stroke="#241811" stroke-width="1.2"/>
+  <path d="M24 100 L27 79 Q30 69 42 68 L58 68 Q70 69 73 79 L76 100Z" fill="url(#reaCoat)" stroke="#3a4560" stroke-width="1.2"/>
+  <path d="M42 68 L50 80 L58 68" fill="none" stroke="#3a4560" stroke-width="1.4"/>
+  <path d="M30 77 L16 60" stroke="#5d6d8f" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="14" cy="56" r="5.5" fill="#9fd8cf" stroke="#6fb2a8" stroke-width="1"/>
+  <path d="M6 46 q-2 4 0 8 M10 43 q-2 4 -1 7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M70 77 L74 95" stroke="#5d6d8f" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="74" cy="96" r="5" fill="#9fd8cf" stroke="#6fb2a8" stroke-width="1"/>
+  <ellipse cx="50" cy="44" rx="21" ry="20.5" fill="url(#reaSkin)" stroke="#e5b49b" stroke-width="1"/>
+  <path d="M29 44 Q30 30 42 31 Q52 37 71 38 Q72 44 71 46 Q60 36 46 38 Q36 37 29 44Z" fill="url(#reaHair)"/>
+  <path d="M26 33 Q26 12 50 11 Q74 12 74 33 Z" fill="#c96aa1" stroke="#9c4479" stroke-width="1.2"/>
+  <path d="M33 30 v-12 M40 30 v-16 M47 30 v-18 M54 30 v-18 M61 30 v-16 M68 30 v-12" stroke="#a24f83" stroke-width="1.6" opacity=".6"/>
+  <rect x="24" y="29" width="52" height="8" rx="4" fill="#e9a8c8" stroke="#c96aa1" stroke-width="1.2"/>
+  <circle cx="50" cy="9" r="5.5" fill="#fff" stroke="#e5d5df" stroke-width="1.2"/>
+  <rect x="33" y="61" width="34" height="10" rx="5" fill="#c9a7e0"/>
+  <path d="M41 62 v8 M50 62 v8 M59 62 v8" stroke="#ad87cc" stroke-width="2.2"/>
+  <path d="M37 66 L44 66 L42 85 L35 85Z" fill="#c9a7e0"/>
+  <ellipse cx="36" cy="52" rx="4.3" ry="2.6" fill="#f19ac0" opacity=".65"/>
+  <ellipse cx="64" cy="52" rx="4.3" ry="2.6" fill="#f19ac0" opacity=".65"/>
+  <g class="face-normal">
+    <path d="M38.5 46 Q42 42 45.5 46 M54.5 46 Q58 42 61.5 46" stroke="#3b2a3f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M45 52.5 Q50 58.5 55 52.5 Z" fill="#c0466f"/>
+  </g>
+  <g class="face-hit">
+    <path d="M38.5 42 l7 5 M45.5 42 l-7 5 M54.5 42 l7 5 M61.5 42 l-7 5" stroke="#3b2a3f" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="50" cy="55" rx="3" ry="3.3" fill="#c0466f"/>
+  </g>
+</svg>`;
+
+const HEART_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="hg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9ccb"/><stop offset="1" stop-color="#d93f85"/></radialGradient></defs>
+  <path d="M50 40 C40 20 10 25 14 51 C17 69 38 80 50 93 C62 80 83 69 86 51 C90 25 60 20 50 40Z" fill="url(#hg)" stroke="#fff" stroke-width="3.5"/>
+  <ellipse cx="31" cy="43" rx="8" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-35 31 43)"/>
+  <text x="50" y="68" font-size="22" text-anchor="middle" fill="#fff" font-family="Jua,Arial,sans-serif" font-weight="700">+3</text>
+  <path d="M84 18 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill="#ffd36b"/>
+  <path d="M15 78 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z" fill="#ffd36b"/>
+</svg>`;
+
+const GOLD_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#c98f1c"/></linearGradient></defs>
+  <path d="M38 40 Q38 22 50 22 Q62 22 62 40" stroke="#a87412" stroke-width="4" fill="none"/>
+  <path d="M24 38 L76 38 L80 92 L20 92Z" fill="url(#gg)" stroke="#a87412" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 50 l4 9 l10 1 l-7.5 6.5 l2.5 10 l-9 -5.5 l-9 5.5 l2.5 -10 l-7.5 -6.5 l10 -1z" fill="#fff" opacity=".95"/>
+  <path d="M28 44 L33 86" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+  <path d="M86 26 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5z" fill="#fff6c2"/>
+  <path d="M12 50 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="#fff6c2"/>
+</svg>`;
+
+const SNOW_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="55" r="38" fill="#e8f7fb" stroke="#9fd8e6" stroke-width="3"/>
+  <g stroke="#5bb8d6" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M50 27 V83 M26 41 L74 69 M26 69 L74 41"/>
+    <path d="M43 32 L50 39 L57 32 M43 78 L50 71 L57 78 M27 50 L36 47 L33 38 M73 60 L64 63 L67 72 M27 60 L36 63 L33 72 M73 50 L64 47 L67 38"/>
+  </g>
+  <circle cx="50" cy="55" r="5" fill="#5bb8d6"/>
+</svg>`;
+
+// 함정 — 폭탄 (누르면 -3점)
+const STAIN_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg1" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#6b6b7a"/><stop offset="1" stop-color="#1c1c24"/></radialGradient></defs>
+  <rect x="44" y="22" width="16" height="12" rx="3" fill="#3a3a46" stroke="#15151b" stroke-width="2"/>
+  <path d="M54 22 Q58 10 70 12 Q78 13 80 6" stroke="#8a6a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M80 6 l3 -5 l1 6 l6 -1 l-5 4 l4 5 l-6 -2 l-2 6 l-1 -6 l-6 1 l5 -4z" fill="#ffd36b" stroke="#ff8a3d" stroke-width="1"/>
+  <circle cx="50" cy="62" r="32" fill="url(#bg1)" stroke="#15151b" stroke-width="2.5"/>
+  <ellipse cx="38" cy="50" rx="9" ry="5" fill="#fff" opacity=".3" transform="rotate(-35 38 50)"/>
+  <path d="M37 60 L45 64 M63 60 L55 64" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M40 76 Q50 70 60 76" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+/* 아이템 표 — 점수와 나오는 비율(weight)을 여기서 조절 */
+const ITEMS = {
+  ore:   { name:"오레",     svg:ORE_SVG,   pts:1,  weight:44, desc:"손님 오레" },
+  rea:   { name:"레아",     svg:REA_SVG,   pts:1,  weight:24, desc:"오레의 단짝" },
+  heart: { name:"하트",     svg:HEART_SVG, pts:3,  weight:10, desc:"보너스" },
+  gold:  { name:"골드백",   svg:GOLD_SVG,  pts:5,  weight:3,  desc:"피버 타임 5초" },
+  snow:  { name:"눈꽃",     svg:SNOW_SVG,  pts:1,  weight:5,  desc:"4초 느려짐" },
+  stain: { name:"폭탄",     svg:STAIN_SVG, pts:-3, weight:14, desc:"함정! -3점 · 콤보 끊김" },
+};
+
+/* ============================================================
+   게임 로직
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const BEST_KEY = "ourea-winter-rush-best";
+const booths = [];
+let state = {};
+let timers = { tick:null, spawn:null, bgm:null };
+let muted = false;
+
+$("logo").textContent = CONFIG.brandName;
+$("introOre").innerHTML = ORE_SVG;
+$("introRea").innerHTML = REA_SVG;
+
+// 안내 카드
+$("guide").innerHTML = Object.entries(ITEMS).map(([k,it]) => {
+  const cls = it.pts < 0 ? "pts-minus" : (k==="snow" ? "pts-eff" : "pts-plus");
+  const label = k==="snow" ? "슬로우" : (it.pts>0?"+":"") + it.pts + "점";
+  return `<div class="g"><div class="ic">${it.svg}</div><div><b>${it.name} <span class="${cls}">${label}</span></b>${it.desc}</div></div>`;
+}).join("");
+
+// 최고 기록
+function loadBest(){ try{ return parseInt(localStorage.getItem(BEST_KEY)) || 0; }catch(e){ return 0; } }
+function saveBest(v){ try{ localStorage.setItem(BEST_KEY,String(v)); }catch(e){} }
+function showBest(){ const b=loadBest(); $("best").textContent=b; $("introBest").textContent = b ? `🏆 이 휴대폰 최고 기록: ${b}점` : ""; }
+showBest();
+
+// 눈 내리기
+(function makeSnow(){
+  const box=$("snow");
+  for(let i=0;i<28;i++){
+    const f=document.createElement("div");
+    f.className="flake"; f.textContent = Math.random()<.3 ? "❄" : "•";
+    f.style.left=Math.random()*100+"vw";
+    f.style.fontSize=(6+Math.random()*12)+"px";
+    f.style.opacity=.3+Math.random()*.6;
+    f.style.setProperty("--dx",(Math.random()*60-30)+"px");
+    f.style.animationDuration=(6+Math.random()*8)+"s";
+    f.style.animationDelay=(-Math.random()*14)+"s";
+    box.appendChild(f);
+  }
+})();
+
+// 피팅룸 9개
+for(let i=0;i<9;i++){
+  const b=document.createElement("div");
+  b.className="booth";
+  b.innerHTML=`<div class="mirror"></div><div class="pop"></div><div class="curtain l"></div><div class="curtain r"></div><div class="rod"></div><div class="num">${i+1}</div>`;
+  b.dataset.kind="";
+  b.addEventListener("pointerdown",e=>{ e.preventDefault(); tap(b); });
+  $("board").appendChild(b);
+  booths.push(b);
+}
+
+/* ---------- 소리 (파일 없이 Web Audio로 생성) ---------- */
+let actx=null;
+function ac(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); }catch(e){} return actx; }
+function tone(freq,dur,type="sine",vol=.12,delay=0){
+  if(muted||!ac()) return;
+  const t=actx.currentTime+delay, o=actx.createOscillator(), g=actx.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur+.02);
+}
+const sfx={
+  hit:(c)=>{ const base=660+Math.min(c,12)*40; tone(base,.08,"square",.06); tone(base*1.5,.1,"triangle",.07,.05); },
+  heart:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.12,"triangle",.1,i*.05)),
+  gold:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.14,"square",.06,i*.05)),
+  snow:()=>[1568,1319,1175,1568].forEach((f,i)=>tone(f,.2,"sine",.08,i*.07)),
+  stain:()=>{ tone(160,.3,"sawtooth",.12); tone(110,.35,"sawtooth",.1,.08); },
+  miss:()=>tone(240,.05,"sine",.04),
+  count:(hi)=>tone(hi?1047:523,.15,"triangle",.12),
+  end:()=>[784,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.1,i*.12)),
+  register:()=>{ tone(1800,.05,"square",.05); tone(2400,.25,"sine",.08,.06); },
+};
+// 배경음 — 징글벨(전래 캐럴) 멜로디를 작게
+const MELODY=[659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0,698,698,698,698,698,659,659,659,659,587,587,659,587,0,784,0];
+let step=0;
+function startBgm(){
+  stopBgm(); step=0;
+  const loop=()=>{
+    const n=MELODY[step%MELODY.length];
+    if(n) tone(state.fever?n*2:n,.16,"triangle",.035);
+    if(step%4===0) tone(step%8===0?131:196,.18,"sine",.05);
+    step++;
+    timers.bgm=setTimeout(loop, state.fever||state.rush ? 130 : 175);
+  };
+  loop();
+}
+function stopBgm(){ clearTimeout(timers.bgm); }
+$("muteBtn").addEventListener("click",()=>{ muted=!muted; $("muteBtn").textContent = muted?"🔇":"🔊"; });
+
+/* ---------- 이펙트 ---------- */
+function centerOf(el){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height*.4}; }
+function floatText(el,text,color){
+  const p=centerOf(el), f=document.createElement("div");
+  f.className="float"; f.textContent=text; f.style.color=color; f.style.left=p.x+"px"; f.style.top=p.y+"px";
+  $("fx").appendChild(f); setTimeout(()=>f.remove(),800);
+}
+function burst(el,chars,n=8){
+  const p=centerOf(el);
+  for(let i=0;i<n;i++){
+    const s=document.createElement("div"); s.className="particle";
+    s.textContent=chars[Math.floor(Math.random()*chars.length)];
+    const a=Math.random()*Math.PI*2, d=40+Math.random()*50;
+    s.style.left=p.x+"px"; s.style.top=p.y+"px";
+    s.style.setProperty("--x",Math.cos(a)*d+"px"); s.style.setProperty("--y",Math.sin(a)*d+"px");
+    s.style.setProperty("--r",(Math.random()*360)+"deg");
+    $("fx").appendChild(s); setTimeout(()=>s.remove(),700);
+  }
+}
+function banner(text){
+  document.querySelectorAll(".banner").forEach(b=>b.remove());
+  const b=document.createElement("div"); b.className="banner"; b.textContent=text;
+  document.body.appendChild(b); setTimeout(()=>b.remove(),1100);
+}
+function flash(color){ const f=document.createElement("div"); f.className="flash"; f.style.background=color; document.body.appendChild(f); setTimeout(()=>f.remove(),300); }
+function shake(){ const b=$("board"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
+function vibrate(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+/* ---------- 진행 ---------- */
+function level(){ return Math.min(3, Math.floor((CONFIG.gameSeconds-state.time)/10)); }
+function slowF(){ return state.slowUntil>performance.now() ? 1.7 : 1; }
+function upTime(){ return (state.rush ? 480 : [1050,860,680,560][level()]) * slowF(); }
+function gapTime(){ return (state.rush ? 230 : [620,480,370,300][level()]) * slowF(); }
+function maxUp(){ return state.rush ? 4 : 1+level(); }
+
+function pickKind(){
+  const list=Object.entries(ITEMS);
+  let total=list.reduce((s,[k,it])=>s+it.weight,0), r=Math.random()*total;
+  for(const [k,it] of list){ if((r-=it.weight)<0) return k; }
+  return "ore";
+}
+
+function spawn(){
+  if(!state.playing) return;
+  const free=booths.filter(b=>!b.dataset.kind);
+  const upCount=9-free.length;
+  if(free.length && upCount<maxUp()){
+    const b=free[Math.floor(Math.random()*free.length)];
+    let kind=pickKind();
+    if(kind==="gold" && state.fever) kind="heart";
+    b.dataset.kind=kind;
+    b.querySelector(".pop").innerHTML=ITEMS[kind].svg;
+    b.classList.remove("hit"); b.classList.add("up");
+    const token=Symbol(); b._t=token;
+    setTimeout(()=>{ if(b._t===token) hide(b); }, upTime());
+  }
+  timers.spawn=setTimeout(spawn, gapTime());
+}
+function hide(b){ b.classList.remove("up","hit"); b.dataset.kind=""; b._t=null; }
+function hitOut(b){
+  b.classList.add("hit"); b.dataset.kind="busy"; b._t=null;
+  setTimeout(()=>{ b.classList.remove("up","hit"); b.dataset.kind=""; },260);
+}
+
+function multiplier(){ const m = state.combo>=8?3:(state.combo>=3?2:1); return m*(state.fever?2:1); }
+
+function addScore(n){
+  state.score=Math.max(0,state.score+n);
+  const s=$("score"); s.textContent=state.score; s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump");
+}
+
+function tap(b){
+  if(!state.playing) return;
+  const kind=b.dataset.kind;
+  if(kind==="busy") return;                   // 방금 맞힌 칸은 무시
+  if(!kind){                                  // 빈 피팅룸
+    if(state.combo>=3) floatText(b,"콤보 끊김","#999");
+    state.combo=0; sfx.miss(); renderStatus(); return;
+  }
+  const it=ITEMS[kind];
+  state.counts[kind]=(state.counts[kind]||0)+1;
+
+  if(kind==="stain"){
+    addScore(it.pts); state.combo=0;
+    floatText(b,"-3 펑!","#d64545"); burst(b,["💥","🔥","💨"],9);
+    sfx.stain(); shake(); flash("rgba(255,90,60,.45)"); vibrate([60,40,60]);
+    hide(b); renderStatus(); return;
+  }
+
+  state.combo++; state.maxCombo=Math.max(state.maxCombo,state.combo);
+  if(state.combo===3) banner("콤보 ×2 🔥");
+  if(state.combo===8) banner("콤보 ×3 🔥🔥");
+  const gained=it.pts*multiplier();
+  addScore(gained);
+
+  if(kind==="heart"){ floatText(b,`+${gained} 💖`,"#e05a96"); burst(b,["💖","💗","✨"],10); sfx.heart(); flash("rgba(255,154,198,.35)"); }
+  else if(kind==="gold"){ floatText(b,`+${gained} ✨`,"#d9a320"); burst(b,["⭐","✨","💛"],14); sfx.gold(); startFever(); }
+  else if(kind==="snow"){ floatText(b,`+${gained} ❄`,"#2c8f84"); burst(b,["❄","❅","✦"],10); sfx.snow(); startSlow(); }
+  else { floatText(b,`+${gained}`, multiplier()>1?"#d9a320":"#b5568f"); burst(b,["♥","✦","🛍️"],6); sfx.hit(state.combo); }
+
+  shake(); vibrate(20);
+  hitOut(b);
+  renderStatus();
+}
+
+function startFever(){
+  state.feverUntil=performance.now()+5000; state.fever=true;
+  document.body.classList.add("fever"); banner("✨ 피버 타임! 점수 2배 ✨"); flash("rgba(255,215,100,.5)");
+}
+function startSlow(){ state.slowUntil=performance.now()+4000; banner("❄ 눈꽃 슬로우 ❄"); flash("rgba(160,230,240,.45)"); }
+
+function renderStatus(){
+  const c=$("combo"), m=multiplier();
+  c.textContent = state.combo>=3 ? `COMBO ${state.combo} · ×${m}` : `COMBO ${state.combo}`;
+  c.classList.toggle("on", state.combo>=3);
+  const now=performance.now(); let html="";
+  if(state.fever){ html+=`<span class="eff fever">FEVER ${Math.ceil((state.feverUntil-now)/1000)}</span>`; }
+  if(state.slowUntil>now){ html+=`<span class="eff slow">SLOW ${Math.ceil((state.slowUntil-now)/1000)}</span>`; }
+  if(state.rush){ html+=`<span class="eff">⏰ 마감 세일</span>`; }
+  $("effects").innerHTML=html;
+}
+function renderTime(){
+  $("time").textContent=state.time;
+  $("bar").style.width=(state.time/CONFIG.gameSeconds*100)+"%";
+  $("timebar").classList.toggle("hurry", state.time<=5);
+}
+
+/* ---------- 시작 / 끝 ---------- */
+function resetState(){
+  state={ playing:false, score:0, time:CONFIG.gameSeconds, combo:0, maxCombo:0, counts:{},
+          fever:false, feverUntil:0, slowUntil:0, rush:false };
+  booths.forEach(hide); document.body.classList.remove("fever");
+  $("score").textContent=0; renderTime(); renderStatus();
+}
+
+function begin(){
+  ac();               // 휴대폰 소리 잠금 해제
+  $("intro").hidden=true; $("result").hidden=true;
+  resetState();
+  clearInterval(timers.tick); clearTimeout(timers.spawn);
+  $("startBtn").disabled=true; $("startBtn").textContent="영업 중…";
+  const cd=$("countdown"), num=$("countNum"); cd.hidden=false;
+  const seq=["3","2","1","OPEN!"]; let i=0;
+  const next=()=>{
+    num.textContent=seq[i]; num.style.animation="none"; void num.offsetWidth; num.style.animation="";
+    num.style.fontSize = i===3 ? "72px" : "110px";
+    sfx.count(i===3);
+    i++;
+    if(i<seq.length) setTimeout(next,600); else setTimeout(()=>{ cd.hidden=true; play(); },500);
+  };
+  next();
+}
+
+function play(){
+  state.playing=true;
+  startBgm();
+  timers.tick=setInterval(()=>{
+    state.time--;
+    if(state.time===5 && !state.rush){ state.rush=true; banner("⏰ 마감 세일 5초!"); }
+    if([20,10].includes(state.time)) banner("손님이 몰려와요! ⚡");
+    renderTime();
+    if(state.time<=0) finish();
+  },1000);
+  (function fx(){ if(!state.playing) return;
+    if(state.fever && performance.now()>state.feverUntil){ state.fever=false; document.body.classList.remove("fever"); }
+    renderStatus(); requestAnimationFrame(()=>setTimeout(fx,200));
+  })();
+  spawn();
+}
+
+function finish(){
+  state.playing=false; state.fever=false; state.rush=false;
+  clearInterval(timers.tick); clearTimeout(timers.spawn); stopBgm();
+  booths.forEach(hide); document.body.classList.remove("fever"); renderStatus();
+  $("startBtn").disabled=false; $("startBtn").textContent="다시 하기";
+  sfx.end();
+  banner("영업 종료! 🛍️");
+  setTimeout(showReceipt,1100);
+}
+
+function barcodeSVG(seed){
+  let x=0, bars="", s=seed;
+  const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+  while(x<200){ const w=1+Math.floor(rnd()*3.5); if(rnd()>.35) bars+=`<rect x="${x}" y="0" width="${w}" height="38" fill="#222"/>`; x+=w+1; }
+  return `<svg class="barcode" viewBox="0 0 200 38" preserveAspectRatio="none">${bars}</svg>`;
+}
+
+function showReceipt(){
+  const prev=loadBest(), isNew=state.score>prev && state.score>0;
+  if(isNew) saveBest(state.score);
+  showBest();
+  const d=new Date(), pad=n=>String(n).padStart(2,"0");
+  const date=`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const rows=Object.entries(ITEMS).map(([k,it])=>{
+    const n=state.counts[k]||0;
+    return `<div class="line"><span>${it.name} ×${n}</span><span>${it.pts>0?"+":""}${it.pts*n}</span></div>`;
+  }).join("");
+  const baseSum=Object.entries(ITEMS).reduce((t,[k,it])=>t+it.pts*(state.counts[k]||0),0);
+  const c=CONFIG.coupons.find(c=>state.score>=c.min);
+  const minC=CONFIG.coupons[CONFIG.coupons.length-1].min;
+  let saved = "";
+  if(c){
+    try{
+      const KEY="ourea_game_coupons_v1"; const list=JSON.parse(localStorage.getItem(KEY)||"[]");
+      if(list.some(x=>!x.used && x.tier===c.tier)) saved="이미 같은 등급 쿠폰이 쿠폰함에 있어요";
+      else { list.push({id:Date.now(),tier:c.tier,pct:c.pct,title:c.title,score:state.score,date:d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate()),used:false}); localStorage.setItem(KEY,JSON.stringify(list)); saved="마이페이지 쿠폰함에 저장됐어요 · 주문서에서 사용"; }
+    }catch(e){ saved="쿠폰 저장에 실패했어요"; }
+  }
+  const coupon = c ? `
+    <div class="coupon">
+      <span class="tier" style="background:${c.color}">${c.tier} COUPON</span>
+      <div class="ctitle">${c.title}</div>
+      <div class="code">${c.code}</div>
+      <div class="notice" style="opacity:.9;color:#5a2a4a;font-weight:700">✔ ${saved}</div>
+    </div>` : `
+    <div class="coupon" style="border-color:#ccc">
+      <div class="ctitle" style="font-size:17px">${minC}점부터 쿠폰을 드려요!</div>
+      <div class="notice" style="font-size:13px;opacity:.8">${minC-state.score}점만 더 모으면 BRONZE 쿠폰 🎁</div>
+    </div>`;
+  $("receipt").innerHTML=`
+    <div class="head">
+      <div class="logo">${CONFIG.brandName}</div>
+      <div>WINTER SALE RUSH</div>
+      <div style="font-size:11px;opacity:.7">${date}</div>
+    </div>
+    ${rows}
+    <div class="sep"></div>
+    <div class="line"><span>최대 콤보</span><span>${state.maxCombo}</span></div>
+    <div class="line"><span>콤보·피버 보너스</span><span>+${Math.max(0,state.score-baseSum)}</span></div>
+    <div class="sep"></div>
+    <div class="line total"><span>TOTAL</span><span>${state.score}점</span></div>
+    ${isNew?`<div class="newbest">🎉 최고 기록 갱신! 🎉</div>`:`<div class="line" style="opacity:.7"><span>최고 기록</span><span>${Math.max(prev,state.score)}점</span></div>`}
+    ${coupon}
+    ${barcodeSVG(state.score*7+13)}
+    <div class="thanks">THANK YOU · WEAR US, LOVE US ♥</div>`;
+  if(CONFIG.homepageUrl){ $("homeBtn").hidden=false; $("homeBtn").onclick=()=>{ location.href=CONFIG.homepageUrl; }; }
+  $("result").hidden=false;
+  prepRankForm();
+  sfx.register();
+  if(c) setTimeout(()=>{ const r=$("receipt").querySelector(".coupon"); burst(r,["🎉","✨","💖","🎁"],16); },200);
+}
+
+/* ---------- QR코드: 지금 이 게임이 열린 주소로 자동 생성 ---------- */
+function gameUrl(){ return "https://seoghajeong74-cloud.github.io/game/"; }
+function qrPng(text){
+  const M=makeQR(text), n=M.length, q=4, s=12, c=document.createElement("canvas");
+  c.width=c.height=(n+q*2)*s; const g=c.getContext("2d");
+  g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.fillStyle="#3b2a3f";
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect((x+q)*s,(y+q)*s,s,s);
+  return c.toDataURL("image/png");
+}
+function openQR(){
+  const url=gameUrl();
+  if(!/^https?:/.test(url)){
+    $("qrBody").innerHTML=`<p class="desc">지금은 내 컴퓨터에서 연 파일이라 주소가 없어요.<br><b>GitHub Pages에 올린 뒤</b> 이 버튼을 누르면<br>그 주소로 QR코드가 바로 나와요!</p>`;
+  } else {
+    const png=qrPng(url);
+    $("qrBody").innerHTML=`<p class="desc" style="margin:0">휴대폰 카메라로 찍으면 바로 게임이 열려요</p>
+      <div class="qrbox"><img src="${png}" alt="게임 QR코드"></div>
+      <div class="qrurl">${url}</div>
+      <a class="btn sub" style="display:block;text-decoration:none;margin-bottom:8px" href="${png}" download="ourea-game-qr.png">QR 이미지 저장</a>`;
+  }
+  $("qrModal").hidden=false;
+}
+$("qrBtn").addEventListener("click",openQR);
+$("shareBtn").addEventListener("click",openQR);
+$("qrClose").addEventListener("click",()=>{ $("qrModal").hidden=true; });
+
+/* ---------- 순위표 ---------- */
+const RANK_LOCAL="ourea-winter-rush-rank", NICK_KEY="ourea-winter-rush-nick";
+const rankShared=()=>!!CONFIG.rankDbUrl;
+const rankUrl=()=>CONFIG.rankDbUrl.replace(/\/+$/,"")+"/winterRush.json";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanNick=s=>String(s||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,10);
+async function fetchRanks(){
+  if(rankShared()){
+    const r=await fetch(rankUrl()); if(!r.ok) throw new Error("load");
+    const d=await r.json()||{}; return Object.values(d).filter(x=>x&&typeof x.score==="number").map(x=>({nick:cleanNick(x.nick)||"익명",score:Math.max(0,Math.min(999,x.score|0)),t:x.t||0}));
+  }
+  try{ return JSON.parse(localStorage.getItem(RANK_LOCAL)||"[]"); }catch(e){ return []; }
+}
+async function pushRank(entry){
+  if(rankShared()){ const r=await fetch(rankUrl(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(entry)}); if(!r.ok) throw new Error("save"); return; }
+  const list=await fetchRanks(); list.push(entry); try{ localStorage.setItem(RANK_LOCAL,JSON.stringify(list.sort((a,b)=>b.score-a.score).slice(0,50))); }catch(e){}
+}
+function renderRanks(listEl,list,me){
+  const top=list.slice().sort((a,b)=>b.score-a.score||a.t-b.t).slice(0,10);
+  listEl.innerHTML = top.length ? top.map((x,i)=>`<li class="${me&&x.t===me.t&&x.nick===me.nick?"me":""}"><span class="no">${["🥇","🥈","🥉"][i]||i+1}</span><span>${esc(x.nick)}</span><span class="sc">${x.score}점</span></li>`).join("") : `<li style="grid-template-columns:1fr;text-align:center;opacity:.7">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>`;
+}
+const modeText=()=>rankShared()?"모든 참가자 공유 순위 · TOP 10":"이 기기 순위 · TOP 10";
+async function loadRankBox(me){
+  $("rankMode").textContent=modeText();
+  $("rankMsg").textContent="불러오는 중…";
+  try{ renderRanks($("rankList"),await fetchRanks(),me); $("rankMsg").textContent = rankShared()?"실명 대신 별명만 저장돼요.":"공유 순위표는 아직 연결되지 않았어요. 지금은 이 기기에서만 보여요."; }
+  catch(e){ $("rankList").innerHTML=""; $("rankMsg").textContent="순위표를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."; }
+}
+let rankSent=false;
+function prepRankForm(){
+  rankSent=false; $("rankForm").style.display = state.score>0 ? "flex" : "none";
+  $("nick").value = (()=>{ try{ return localStorage.getItem(NICK_KEY)||""; }catch(e){ return ""; } })();
+  $("rankSubmit").disabled=false; $("rankSubmit").textContent="등록";
+  loadRankBox(null);
+}
+$("rankSubmit").addEventListener("click",async()=>{
+  if(rankSent) return;
+  const nick=cleanNick($("nick").value);
+  if(!nick){ $("rankMsg").textContent="별명을 입력해 주세요. 실명은 쓰지 마세요!"; $("nick").focus(); return; }
+  rankSent=true; $("rankSubmit").disabled=true; $("rankSubmit").textContent="등록 중…";
+  try{ localStorage.setItem(NICK_KEY,nick); }catch(e){}
+  const entry={nick,score:state.score,t:Date.now()};
+  try{ await pushRank(entry); $("rankForm").style.display="none"; await loadRankBox(entry); $("rankMsg").textContent="등록 완료! "+$("rankMsg").textContent; }
+  catch(e){ rankSent=false; $("rankSubmit").disabled=false; $("rankSubmit").textContent="다시 시도"; $("rankMsg").textContent="등록에 실패했어요. 잠시 후 다시 시도해 주세요."; }
+});
+$("nick").addEventListener("keydown",e=>{ if(e.key==="Enter") $("rankSubmit").click(); });
+$("rankBtn").addEventListener("click",async()=>{
+  $("rankModalMode").textContent=modeText(); $("rankModalList").innerHTML="<li style='grid-template-columns:1fr;text-align:center'>불러오는 중…</li>"; $("rankModal").hidden=false;
+  try{ renderRanks($("rankModalList"),await fetchRanks(),null); }catch(e){ $("rankModalList").innerHTML="<li style='grid-template-columns:1fr;text-align:center'>불러오지 못했어요</li>"; }
+});
+$("rankClose").addEventListener("click",()=>{ $("rankModal").hidden=true; });
+
+$("introStart").addEventListener("click",begin);
+$("startBtn").addEventListener("click",begin);
+$("retryBtn").addEventListener("click",begin);
+resetState();
+</script>
+</body>
+</html>

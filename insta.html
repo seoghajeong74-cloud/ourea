@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouréa 인스타그램 게시물 3종 — 1080×1350</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="ourea-media.js"></script>
+<style>
+html,body{margin:0;background:#151314;color:#f3f2f2;font-family:Pretendard,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:22px;letter-spacing:-.02em}
+.sub{margin:0;font-size:13px;color:#bdb6b3;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.post{display:flex;flex-direction:column;gap:10px}
+.post .t{font-size:14px;font-weight:800}
+canvas{width:100%;height:auto;aspect-ratio:4/5;display:block;background:#000}
+button{cursor:pointer;font:700 13px Pretendard,sans-serif;padding:11px 14px;border:2px solid #f3f2f2;background:transparent;color:#f3f2f2}
+button:hover{background:#f3f2f2;color:#201e1d}
+button.dl{background:#ec3013;border-color:#ec3013;color:#fff}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+textarea{width:100%;box-sizing:border-box;height:190px;background:#201e1d;color:#e8e3e1;border:1px solid #4a4544;padding:12px;font:13px/1.6 Pretendard,sans-serif;resize:vertical}
+a{color:#f6b6c2}a:hover{color:#fff}
+</style>
+</head>
+<body>
+<main>
+<div><h1>Ouréa 인스타그램 게시물 3종</h1><p class="sub">1080×1350 (4:5 세로 피드) · 쇼츠 3종과 같은 주제 · 이미지 저장 후 캡션을 복사해 함께 올리세요.</p></div>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const {C, KR, EN, SITE} = OM;
+const POSTS = [
+  {k: 'brand', t: '① 브랜드 소개', imgs: {a: 'assets/4882cc78.jpg'},
+    cap: `같은 옷 말고, 같은 마음.\n\nOuréa는 서로 다른 두 사람을 위한 커플 데일리룩 브랜드예요.\n같은 원단, 다른 컬러로 티 나지 않게 은근하게 맞춰 입어요.\n\n있는 그대로의 나로, 충분한 우리 🤍\n\n🔗 프로필 링크에서 Ouréa 홈페이지 방문하기\n\n#Ouréa #커플룩 #페어룩 #커플데일리룩 #시밀러룩 #데일리룩 #커플코디`,
+    draw(x, D, I) { const W = 1080;
+      D.cover(I.a, 0, 0, W, 880, .5, .3); D.grad(0, 260, .45, 0);
+      D.rect(60, 60, D.width('BRAND STORY', `36px ${EN}`, 4) + 40, 56, C.RED); D.txt('BRAND STORY', 80, 101, `36px ${EN}`, '#fff', 'left', 4);
+      D.rect(0, 880, W, 470, C.BG);
+      D.txt('OURÉA', 60, 1050, `150px ${EN}`, C.INK, 'left', 6); D.rect(60, 1080, 90, 8, C.RED);
+      D.txt('서로 다른 두 사람을 위한 커플 데일리룩 브랜드', 60, 1150, `700 42px ${KR}`, C.INK, 'left', -1);
+      D.txt('있는 그대로의 나로, 충분한 우리', 60, 1210, `800 42px ${KR}`, C.RED, 'left', -1);
+      D.txt('seoghajeong74-cloud.github.io/ourea', 60, 1295, `600 28px ${KR}`, C.MUTE); } },
+  {k: 'product', t: '② 상품 소개', imgs: {crew: 'assets/5effb256.jpg', hood: 'assets/c77bc4e6.jpg', paj: 'assets/94feae2e.jpg', jeans: 'assets/3b72da6a.jpg'},
+    cap: `커플룩, 티 안 나게 맞추는 아이템 4 👕👖\n\n① 옥스퍼드 오버 셔츠 36,000원\n② 페어 오버 후디 45,000원\n③ 플로럴 & 체크 파자마 세트 44,000원\n④ 라이트 워싱 와이드 진 46,000원\n\n저장해 두고 커플 쇼핑할 때 꺼내 보세요!\n🔗 전 상품은 프로필 링크에서\n\n#Ouréa #커플룩 #페어룩 #커플셔츠 #커플후디 #커플파자마 #와이드진`,
+    draw(x, D, I) { const W = 1080;
+      D.rect(0, 0, W, 1350, C.BG);
+      D.txt('BEST PAIR ITEMS', 60, 150, `96px ${EN}`, C.INK, 'left', 3);
+      D.txt('커플룩, 티 안 나게 맞추는 아이템', 60, 212, `700 38px ${KR}`, C.RED, 'left', -1);
+      const items = [[I.crew, '옥스퍼드 오버 셔츠', '36,000원', .3, .4], [I.hood, '페어 오버 후디', '45,000원', .5, .45], [I.paj, '플로럴 & 체크 파자마', '44,000원', .5, .5], [I.jeans, '라이트 워싱 와이드 진', '46,000원', .5, .5]];
+      items.forEach(([im, n, p, px, py], i) => { const X = 60 + (i % 2) * 492, Y = 260 + Math.floor(i / 2) * 500;
+        D.cover(im, X, Y, 468, 380, px, py); D.txt(n, X, Y + 430, `800 34px ${KR}`, C.INK, 'left', -1); D.txt(p, X, Y + 476, `900 34px ${KR}`, C.RED); });
+      D.txt('OURÉA', 60, 1310, `40px ${EN}`, C.INK, 'left', 4); D.txt('seoghajeong74-cloud.github.io/ourea', W - 60, 1306, `600 26px ${KR}`, C.MUTE, 'right'); } },
+  {k: 'promo', t: '③ 윈터세일 홍보', imgs: {},
+    cap: `❄️ 30초 게임하면 최대 30% 할인 쿠폰!\n\nOuréa 윈터세일 이벤트\n01 윈터세일 게임: 점수별 10~30% 쿠폰\n02 매일 출석체크: 코인 적립 (1코인 = 1원) · 10일 출석 시 3,000원 쿠폰\n03 신규 회원: 첫 주문 10% 쿠폰 (최대 10,000원)\n\n📱 이미지 속 QR을 찍으면 윈터세일 게임이 바로 열려요\n\n#Ouréa #윈터세일 #커플룩 #쿠폰이벤트 #출석체크 #게임이벤트`,
+    draw(x, D) { const W = 1080;
+      D.rect(0, 0, W, 1350, C.WINE); D.snow(4, .5, 45);
+      D.txt('WINTER SALE', 60, 190, `130px ${EN}`, C.PINK, 'left', 4);
+      D.txt('30초 게임하고', 60, 310, `800 70px ${KR}`, '#fff', 'left', -2);
+      D.txt('최대 30% 할인 쿠폰', 60, 400, `900 84px ${KR}`, '#fff', 'left', -3);
+      [['01', '윈터세일 게임', '점수별 10~30% 쿠폰'], ['02', '매일 출석체크', '1코인 = 1원 · 10일 출석 3,000원 쿠폰'], ['03', '신규 회원', '첫 주문 10% (최대 10,000원)']].forEach(([n, a, b], i) => { const Y = 480 + i * 140;
+        D.rect(60, Y, W - 120, 120, 'rgba(255,255,255,.95)'); D.txt(n, 96, Y + 80, `56px ${EN}`, C.RED); D.txt(a, 190, Y + 54, `800 38px ${KR}`, C.INK, 'left', -1); D.txt(b, 190, Y + 98, `600 30px ${KR}`, '#5d5755'); });
+      D.qr(W - 60 - 360, 920, 360, 'https://seoghajeong74-cloud.github.io/game/');
+      D.txt('QR 찍고', 60, 1090, `800 60px ${KR}`, '#fff', 'left', -2); D.txt('지금 쿠폰 받기', 60, 1170, `900 60px ${KR}`, C.PINK, 'left', -2);
+      D.txt('OURÉA', 60, 1250, `44px ${EN}`, '#fff', 'left', 4); D.txt('seoghajeong74-cloud.github.io/game', 60, 1300, `600 26px ${KR}`, '#e6cfdb'); } },
+];
+const grid = document.getElementById('grid');
+POSTS.forEach((p, i) => {
+  const el = document.createElement('div'); el.className = 'post';
+  el.innerHTML = `<span class="t">${p.t}</span><canvas width="1080" height="1350"></canvas><div class="row"><button class="dl">⬇ 이미지 저장 (PNG)</button><button class="cp">캡션 복사</button></div><textarea readonly></textarea>`;
+  grid.appendChild(el);
+  const cv = el.querySelector('canvas'), x = cv.getContext('2d'), D = OM.make(x), ta = el.querySelector('textarea');
+  ta.value = p.cap;
+  OM.loadAll(p.imgs).then(I => p.draw(x, D, I));
+  el.querySelector('.dl').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `Ourea_insta_${i + 1}_${p.k}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+  el.querySelector('.cp').onclick = e => { ta.select(); navigator.clipboard ? navigator.clipboard.writeText(ta.value) : document.execCommand('copy'); e.target.textContent = '복사됨 ✓'; setTimeout(() => e.target.textContent = '캡션 복사', 1500); };
+});
+</script>
+</body>
+</html>

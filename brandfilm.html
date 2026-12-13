@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouréa 홈페이지 홍보 모션그래픽 — 16:9 · 30초</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="ourea-media.js"></script>
+<style>
+html,body{margin:0;background:#151314;color:#f3f2f2;font-family:Pretendard,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px 40px;box-sizing:border-box;min-height:100vh}
+h1{margin:0;font-size:18px;letter-spacing:-.02em}
+canvas{display:block;width:min(100%,1280px);height:auto;aspect-ratio:16/9;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bar button{cursor:pointer;font:700 14px Pretendard,sans-serif;padding:12px 16px;border:2px solid #f3f2f2;background:transparent;color:#f3f2f2}
+.bar button:hover{background:#f3f2f2;color:#201e1d}
+.bar button.rec{background:#ec3013;border-color:#ec3013;color:#fff}
+.bar button:disabled{opacity:.5;cursor:default}
+#msg{font-size:13px;color:#bdb6b3;text-align:center;max-width:620px;line-height:1.6}
+.desc{width:100%;max-width:720px;display:flex;flex-direction:column;gap:8px}
+.desc textarea{width:100%;box-sizing:border-box;height:240px;background:#201e1d;color:#e8e3e1;border:1px solid #4a4544;padding:12px;font:13px/1.6 Pretendard,sans-serif;resize:vertical}
+.desc .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.desc button{cursor:pointer;font:700 13px Pretendard,sans-serif;padding:8px 12px;border:1px solid #f3f2f2;background:transparent;color:#f3f2f2}
+a{color:#f6b6c2}a:hover{color:#fff}
+</style>
+</head>
+<body>
+<h1>Ouréa 홈페이지 홍보 모션그래픽 · 1920×1080 · 30초</h1>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="bar">
+<button id="play">▶ 소리와 함께 재생</button>
+<button id="rec" class="rec">⬇ 영상 파일로 저장 (30초 · 음악 포함)</button>
+</div>
+<div id="msg">재생 버튼을 누르면 음악이 함께 나와요. 지금 보이는 화면은 소리 없는 미리보기예요.</div>
+<div class="desc">
+<div class="row"><span>유튜브 제목 · 설명 (복사해서 붙여넣기)</span><button id="copy">복사</button></div>
+<textarea id="ytdesc" readonly></textarea>
+</div>
+<script>
+const {C, KR, EN, ease, SITE} = OM;
+const $ = id => document.getElementById(id);
+const cv = $('c'), x = cv.getContext('2d'), D = OM.make(x), W = 1920, H = 1080, DUR = 30, SC = 5;
+const fade = (u, d = .5, delay = 0) => ease((u - delay) / d);
+function anim(k, dy, fn, dx = 0) { if (k <= 0) return; x.save(); x.globalAlpha *= k; x.translate((1 - k) * dx, (1 - k) * dy); fn(); x.restore(); }
+function hgrad(x0, x1, a0, a1) { const g = x.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, `rgba(20,18,19,${a0})`); g.addColorStop(1, `rgba(20,18,19,${a1})`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+const logo = (col = '#fff') => D.txt('OURÉA', 100, 120, `52px ${EN}`, col, 'left', 4);
+function kicker(s, u, X, Y, col = '#fff', delay = 0) { anim(fade(u, .5, delay), 0, () => { D.rect(X, Y - 36, 8, 46, C.RED); D.txt(s, X + 26, Y, `38px ${EN}`, col, 'left', 5); }); }
+function lines(arr, X, Y, size, colors, u, delay = 0, align = 'left') { arr.forEach((l, i) => anim(fade(u, .6, delay + .15 * i), 50, () => D.txt(l, X, Y + i * size * 1.2, `900 ${size}px ${KR}`, colors[i] || colors[0], align, -2))); }
+
+const SCENES = [
+  (u, I) => { D.rect(0, 0, W, H, C.INK); anim(fade(u, .8), 0, () => D.cover(I.hero, W - 960, 0, 960, H, .5, .3, 1.04 - .02 * u), 60);
+    kicker('SEOUL · COUPLE DAILYWEAR', u, 120, 430, '#fff', .2);
+    anim(fade(u, .7, .4), 40, () => D.txt('OURÉA', 112, 660, `200px ${EN}`, '#fff', 'left', 10));
+    anim(fade(u, .6, 1.0), 30, () => { D.txt('있는 그대로의 나로,', 120, 760, `700 54px ${KR}`, C.PINK, 'left', -1); D.txt('충분한 우리', 120, 830, `700 54px ${KR}`, C.PINK, 'left', -1); });
+    anim(fade(u, .6, 1.5), 20, () => { D.txt('서로 다른 두 사람을 위한', 120, 920, `600 36px ${KR}`, '#e8e3e1'); D.txt('커플 데일리룩 브랜드', 120, 968, `600 36px ${KR}`, '#e8e3e1'); }); },
+  (u, I) => { D.rect(0, 0, W, H, C.INK);
+    anim(fade(u, .6), 0, () => D.cover(I.hoodA, 0, 0, W / 2 - 4, H, .5, .35, 1.08 - .03 * u), -60);
+    anim(fade(u, .6, .2), 0, () => D.cover(I.hoodB, W / 2 + 4, 0, W / 2 - 4, H, .5, .35, 1.08 - .03 * u), 60);
+    D.grad(H * .45, H, 0, .9); logo();
+    lines(['같은 원단, 다른 컬러.'], W / 2, 900, 110, ['#fff'], u, .6, 'center');
+    anim(fade(u, .5, 1.3), 20, () => D.txt('티 나지 않게, 은근하게 맞추는 페어룩', W / 2, 990, `600 42px ${KR}`, C.PINK, 'center')); },
+  (u, I) => { D.rect(0, 0, W, H, C.BG); logo(C.INK);
+    anim(fade(u, .5, .1), 30, () => D.txt('BEST PAIR ITEMS', 100, 250, `110px ${EN}`, C.INK, 'left', 3));
+    anim(fade(u, .5, .3), 0, () => D.rect(100, 280, 120, 10, C.RED));
+    const items = [[I.hoodA, '페어 오버 후디', '45,000원', .5, .35], [I.shirt, '옥스퍼드 오버 셔츠', '36,000원', .3, .4], [I.paj, '플로럴 & 체크 파자마', '44,000원', .5, .5], [I.jeans, '라이트 워싱 와이드 진', '46,000원', .5, .95]];
+    items.forEach(([im, n, p, px, py], i) => anim(fade(u, .55, .5 + .2 * i), 70, () => { const X = 100 + i * 440, Y = 340;
+      D.cover(im, X, Y, 400, 520, px, py); D.txt(n, X, Y + 580, `800 38px ${KR}`, C.INK, 'left', -1); D.txt(p, X, Y + 636, `900 40px ${KR}`, C.RED); })); },
+  (u, I) => { D.rect(0, 0, W, H, C.INK); logo();
+    kicker('LOOKBOOK · 7 LOOKS', u, 100, 250, '#fff', .1);
+    lines(['캠퍼스 데이트부터', '집콕 파자마까지'], 100, 400, 84, ['#fff', C.PINK], u, .3);
+    [[I.shirt, .3, .4], [I.hoodB, .5, .35], [I.zip, .5, .4], [I.paj, .5, .5]].forEach(([im, px, py], i) => anim(fade(u, .6, .4 + .18 * i), 60, () => {
+      const X = 860 + i * 270 - u * 14, Y = 180 + (i % 2) * 90; D.cover(im, X, Y, 250, 640, px, py); }));
+    anim(fade(u, .5, 1.6), 20, () => D.txt('룩마다 입은 상품을 바로 담을 수 있어요', 100, 640, `600 38px ${KR}`, '#d7cdc9')); },
+  (u) => { D.rect(0, 0, W, H, C.WINE); D.snow(u + 6, .45, 70); logo();
+    lines(['매일 들르고 싶은 이유'], 100, 260, 96, ['#fff'], u, .1);
+    [['DAILY CHECK', '매일 출석 100코인', '10일 출석하면 3,000원 쿠폰', '1코인 = 1원, 현금처럼'],
+     ['WINTER GAME', '30초 게임, 최대 30%', '점수별 할인 쿠폰', '마이페이지 쿠폰함에 자동 저장'],
+     ['WELCOME', '신규 회원 10% 쿠폰', '첫 주문 최대 10,000원', '가입 즉시 지급']].forEach(([k, a, b, c], i) => anim(fade(u, .55, .5 + .25 * i), 60, () => {
+      const X = 100 + i * 585, Y = 360; D.rect(X, Y, 545, 460, '#fff');
+      D.txt('0' + (i + 1), X + 44, Y + 110, `90px ${EN}`, C.RED); D.txt(k, X + 44, Y + 175, `34px ${EN}`, C.MUTE, 'left', 4);
+      D.txt(a, X + 44, Y + 270, `900 44px ${KR}`, C.INK, 'left', -1); D.txt(b, X + 44, Y + 340, `600 32px ${KR}`, '#5d5755'); D.txt(c, X + 44, Y + 390, `600 32px ${KR}`, '#5d5755'); }));
+    anim(fade(u, .5, 1.8), 20, () => D.txt('리뷰 · 게시판 · 커플 위시리스트 · 서울 데이트 코스까지', 100, 920, `700 40px ${KR}`, '#f3dce8')); },
+  (u) => { D.rect(0, 0, W, H, C.INK);
+    anim(fade(u, .6), 40, () => D.txt('OURÉA', 100, 470, `240px ${EN}`, '#fff', 'left', 10));
+    anim(fade(u, .5, .4), 30, () => D.txt('있는 그대로의 나로, 충분한 우리', 110, 570, `700 52px ${KR}`, C.PINK));
+    anim(fade(u, .5, .8), 30, () => { D.rect(110, 650, 680, 110, C.RED); D.txt('지금 홈페이지 방문하기 →', 450, 723, `900 48px ${KR}`, '#fff', 'center'); });
+    anim(fade(u, .5, 1.0), 20, () => D.txt('seoghajeong74-cloud.github.io/ourea', 110, 840, `600 38px ${KR}`, '#d7cdc9'));
+    const k = fade(u, .6, .6), S = 520, X = W - 100 - S, Y = (H - S) / 2;
+    if (k > 0) { x.save(); x.globalAlpha = k; x.translate(X + S / 2, Y + S / 2); x.scale(.9 + .1 * k, .9 + .1 * k); x.translate(-(X + S / 2), -(Y + S / 2)); D.qr(X, Y, S); x.restore();
+      x.save(); x.globalAlpha = k; D.txt('QR로 바로 접속', X + S / 2, Y + S + 60, `700 36px ${KR}`, '#fff', 'center'); x.restore(); } },
+];
+
+const YT = `Ouréa | 서로 다른 두 사람을 위한 커플 데일리룩 브랜드\n\n같은 원단, 다른 컬러. 티 나지 않게 은근하게 맞추는 페어룩, Ouréa를 소개합니다.\n페어 오버 후디 · 옥스퍼드 오버 셔츠 · 플로럴 & 체크 파자마 · 라이트 워싱 와이드 진\n매일 출석 코인 · 윈터세일 게임 쿠폰 · 신규 회원 10% 쿠폰\n\n▶ 홈페이지\n${SITE}\n\n■ 제작 도구\n· 영상: 생성형 AI(Anthropic Claude)를 활용해 HTML·Canvas 코드로 제작한 모션그래픽\n· 글꼴: Pretendard, Anton (SIL Open Font License, 상업적 사용 가능)\n\n■ 음원\n· 배경음악 "Ouréa Theme" — Web Audio로 직접 코드 작곡·합성한 오리지널 음원 (외부 음원 사용 없음)\n\n■ 이미지\n· Ouréa 쇼핑몰 상품·모델 사진\n\n※ 수업 과제용으로 제작한 학생 작품입니다.\n\n#Ouréa #커플룩 #페어룩 #커플데일리룩 #시밀러룩`;
+const MUSIC = {bpm: 100, chords: [[53,57,60,64],[50,53,57,60],[46,50,53,57],[48,52,55,60]], four: false, arp: [0,2,1,3,2,1,3,2], lead: .085, wave: 'triangle', swing: .06};
+
+let ac = null, dest = null, bus = null;
+function ensureAudio() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); dest = ac.createMediaStreamDestination(); } return ac; }
+function killBus() { if (bus) { try { bus.gain.cancelScheduledValues(0); bus.disconnect(); } catch (e) {} bus = null; } }
+function schedule(cfg, t0) {
+  killBus();
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+  bus = ac.createGain(); bus.connect(comp); comp.connect(ac.destination); comp.connect(dest);
+  bus.gain.setValueAtTime(0, t0); bus.gain.linearRampToValueAtTime(.85, t0 + .6); bus.gain.setValueAtTime(.85, t0 + DUR - 2); bus.gain.linearRampToValueAtTime(0, t0 + DUR);
+  const out = bus, spb = 60 / cfg.bpm, bar = spb * 4, f = m => 440 * Math.pow(2, (m - 69) / 12);
+  const nb = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const env = (g, t, a, p, d) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+  const kick = t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14); env(g, t, .003, .9, .32); o.connect(g).connect(out); o.start(t); o.stop(t + .4); };
+  const nz = (t, hp, p, d) => { const s = ac.createBufferSource(); s.buffer = nb; const h = ac.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = hp; const g = ac.createGain(); env(g, t, .002, p, d); s.connect(h).connect(g).connect(out); s.start(t); s.stop(t + d + .05); };
+  const tone = (t, m, type, p, a, d, lp, det = 0) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = f(m); o.detune.value = det; const fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; const g = ac.createGain(); env(g, t, a, p, d); o.connect(fl).connect(g).connect(out); o.start(t); o.stop(t + a + d + .05); };
+  const beats = Math.ceil(DUR / spb), introBeats = 8;
+  for (let b = 0; b < beats; b++) {
+    const t = t0 + b * spb, beat = b % 4, ch = cfg.chords[Math.floor(b / 4) % cfg.chords.length];
+    if (t - t0 > DUR - .1) break;
+    if (beat === 0) ch.forEach(m => { tone(t, m, 'sawtooth', .022, .4, bar - .2, 1100, -8); tone(t, m, 'sawtooth', .022, .4, bar - .2, 1100, 8); });
+    if (b < introBeats) { if (beat === 0) tone(t, ch[3] + 24, 'sine', .06, .005, 1.4, 8000); continue; }
+    tone(t, ch[0] - 12, 'triangle', .3, .01, spb * .85, 700);
+    if (beat === 0 || beat === 2) kick(t);
+    if (beat === 2) kick(t + spb / 2);
+    if (beat === 1 || beat === 3) { nz(t, 1800, .3, .16); tone(t, 50, 'triangle', .12, .002, .08, 2000); }
+    nz(t + spb / 2 + cfg.swing * spb, 7000, .08, .04); nz(t, 8000, .05, .03);
+    for (let j = 0; j < 2; j++) { const idx = cfg.arp[(b * 2 + j) % cfg.arp.length]; tone(t + j * spb / 2 + (j ? cfg.swing * spb : 0), ch[idx % ch.length] + 12, cfg.wave, cfg.lead, .005, spb * .7, 3800); }
+  }
+  return t0;
+}
+
+let I = {}, mode = 'preview', t0p = performance.now(), startAt = 0, tNow = 0, playing = false, rec = null;
+function frame(t) {
+  t = Math.min(DUR - .001, Math.max(0, t)); const i = Math.floor(t / SC), u = t - i * SC;
+  x.save(); x.globalAlpha = 1;
+  if (i > 0 && u < .45) { SCENES[i - 1](SC, I); x.globalAlpha = u / .45; SCENES[i](u, I); } else SCENES[i](u, I);
+  x.restore();
+  D.rect(0, H - 8, W * t / DUR, 8, C.RED);
+}
+function loop(now) {
+  if (mode === 'preview') tNow = ((now - t0p) / 1000) % DUR;
+  else if (playing) { tNow = ac.currentTime - startAt; if (tNow >= DUR) { tNow = DUR; playing = false; setBtn(); if (rec) setTimeout(() => rec && rec.stop(), 250); } }
+  frame(Math.max(0, tNow)); requestAnimationFrame(loop);
+}
+function setBtn() { $('play').textContent = playing ? '❚❚ 일시정지' : (mode === 'audio' && tNow > 0 && tNow < DUR ? '▶ 이어서 재생' : '▶ 소리와 함께 재생'); }
+async function startFromTop() { ensureAudio(); if (ac.state !== 'running') await ac.resume(); mode = 'audio'; startAt = schedule(MUSIC, ac.currentTime + .12); tNow = 0; playing = true; setBtn(); }
+$('play').onclick = async () => {
+  if (rec) return;
+  if (mode === 'audio' && playing) { await ac.suspend(); playing = false; setBtn(); return; }
+  if (mode === 'audio' && tNow > 0 && tNow < DUR) { await ac.resume(); playing = true; setBtn(); return; }
+  startFromTop();
+};
+$('rec').onclick = async () => {
+  if (rec) return;
+  if (!cv.captureStream || !window.MediaRecorder) { $('msg').textContent = '이 브라우저는 영상 저장을 지원하지 않아요. PC 크롬에서 열어 주세요.'; return; }
+  ensureAudio(); if (ac.state !== 'running') await ac.resume();
+  const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const mt = types.find(m => MediaRecorder.isTypeSupported(m)) || '';
+  const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const chunks = [], r = new MediaRecorder(stream, mt ? {mimeType: mt, videoBitsPerSecond: 12e6, audioBitsPerSecond: 192000} : {});
+  r.ondataavailable = e => e.data.size && chunks.push(e.data);
+  r.onstop = () => {
+    const ext = mt.includes('mp4') ? 'mp4' : 'webm', b = new Blob(chunks, {type: mt || 'video/webm'}), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'Ourea_brand_film_30s.' + ext; document.body.appendChild(a); a.click(); a.remove();
+    rec = null; $('rec').disabled = false; $('rec').textContent = '⬇ 영상 파일로 저장 (30초 · 음악 포함)';
+    $('msg').textContent = `저장 완료! Ourea_brand_film_30s.${ext} 파일을 유튜브에 올리면 돼요. (webm도 업로드 가능)`;
+  };
+  rec = r; $('rec').disabled = true; $('rec').textContent = '● 녹화 중… 30초 기다려 주세요';
+  $('msg').textContent = '이 탭을 닫거나 다른 탭으로 옮기지 마세요. 녹화가 끝나면 자동으로 저장돼요.';
+  r.start(200); await startFromTop();
+};
+$('ytdesc').value = YT;
+$('copy').onclick = () => { $('ytdesc').select(); navigator.clipboard ? navigator.clipboard.writeText(YT) : document.execCommand('copy'); $('copy').textContent = '복사됨 ✓'; setTimeout(() => $('copy').textContent = '복사', 1500); };
+OM.loadAll({hero: 'assets/4882cc78.jpg', hoodA: 'assets/c77bc4e6.jpg', hoodB: 'assets/cdd33c62.jpg', shirt: 'assets/5effb256.jpg', paj: 'assets/94feae2e.jpg', jeans: 'assets/3b72da6a.jpg', zip: 'assets/4fd9b100.jpg'})
+  .then(o => { I = o; requestAnimationFrame(loop); });
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리답게, 서울 1박 2일 — 15초 홍보 영상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1719;--bg-rgb:29,23,25;--ink:#fbf5ef;--soft:#eae0da;--acc:#f6b6c2;--glow:255,170,160;--dot:#ffe3e6;--disp:"Gowun Batang",serif;--dw:700;--ds:1;--dls:-.02em}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120e0f;overflow:hidden}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;background:var(--bg);color:var(--ink);transition:background .6s,color .6s;overflow:hidden;transform-origin:center center}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.full{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
+.serif{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.kicker{font-size:30px;font-weight:500;letter-spacing:.32em;color:var(--acc)}
+.rose{color:var(--acc)}
+.reveal{display:block;opacity:0;will-change:transform,opacity,filter}
+
+/* 1. title */
+#s-title .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bg-rgb),.12) 0%,rgba(var(--bg-rgb),.35) 45%,rgba(var(--bg-rgb),.94) 100%)}
+#s-title .txt{position:absolute;left:0;right:0;bottom:120px;text-align:center}
+#s-title .l1{font-size:calc(120px*var(--ds));line-height:1.1;margin-top:28px}
+#s-title .l2{font-size:calc(190px*var(--ds));line-height:1.05}
+#s-title .sub{margin-top:30px;font-size:40px;font-weight:400;color:var(--soft)}
+
+/* 2. places */
+.place .blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(1.1)}
+.place::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(var(--bg-rgb),.62)}
+.place>*:not(.blur){z-index:2}
+.place .frame{position:absolute;left:170px;top:100px;width:740px;height:880px;border-radius:370px 370px 28px 28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);will-change:transform}
+.place .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.place .txt{position:absolute;left:1040px;top:0;bottom:0;width:780px;display:flex;flex-direction:column;justify-content:center}
+.place .no{font-size:calc(150px*var(--ds));line-height:1;color:var(--acc);opacity:.9}
+.place .when{margin-top:26px}
+.place .name{font-size:calc(106px*var(--ds));line-height:1.08;margin-top:18px}
+.place .line{margin-top:30px;font-size:44px;color:var(--soft);font-weight:400}
+.place .rule{width:120px;height:2px;background:var(--acc);margin-top:36px}
+
+/* 3. recap */
+#s-recap{background:radial-gradient(ellipse at 50% 40%,rgba(var(--glow),.22) 0%,var(--bg) 70%)}
+#s-recap .head{position:absolute;top:96px;left:0;right:0;text-align:center}
+#s-recap .head .serif{display:block;font-size:calc(76px*var(--ds));margin-top:18px}
+#s-recap .row{position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;gap:70px}
+#s-recap .card{width:430px;display:flex;flex-direction:column;align-items:center;gap:30px;opacity:0;will-change:transform,opacity}
+#s-recap .card .ph{position:relative;width:430px;height:540px;border-radius:215px 215px 20px 20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#s-recap .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#s-recap .card .serif{font-size:calc(58px*var(--ds))}
+
+/* 4. count */
+#s-count .shade{position:absolute;inset:0;background:rgba(var(--bg-rgb),.74)}
+#s-count .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s-count .lbl{font-size:44px;color:var(--soft);font-weight:400}
+#s-count .num{font-size:calc(230px*var(--ds));line-height:1;margin-top:30px;font-variant-numeric:tabular-nums}
+#s-count .num small{font-size:110px;margin-left:12px}
+#s-count .per{margin-top:40px;font-size:46px;color:var(--acc)}
+
+/* 5. end */
+#s-end{background:var(--bg)}
+#s-end .ph{position:absolute;right:0;top:0;width:900px;height:1080px;overflow:hidden}
+#s-end .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:transform}
+#s-end .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(var(--bg-rgb),0) 40%)}
+#s-end .txt{position:absolute;left:150px;top:0;bottom:0;width:980px;display:flex;flex-direction:column;justify-content:center}
+#s-end .go{font-size:calc(170px*var(--ds));line-height:1.08;margin-top:24px}
+#s-end .site{align-self:flex-start;margin-top:54px;font-size:52px;font-weight:700;background:var(--ink);color:var(--bg);padding:14px 40px;border-radius:999px;letter-spacing:.01em}
+#s-end .brand{margin-top:40px;font-size:34px;color:var(--soft)}
+
+#glow{position:absolute;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow),.32) 0%,rgba(var(--glow),0) 62%);mix-blend-mode:var(--blend,screen);pointer-events:none;will-change:transform}
+#dots{position:absolute;inset:0;pointer-events:none}
+#dots i{position:absolute;border-radius:50%;background:var(--dot);filter:blur(2px);will-change:transform,opacity}
+#fade{position:absolute;inset:0;background:var(--bg);pointer-events:none}
+#credit{position:absolute;left:40px;bottom:26px;font-size:17px;color:var(--soft);opacity:.75;letter-spacing:.01em}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:var(--acc);width:0}
+#replay{position:fixed;right:20px;bottom:20px;z-index:5;display:flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid rgba(251,245,239,.6);border-radius:999px;background:rgba(29,23,25,.6);backdrop-filter:blur(6px);color:#fbf5ef;font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:background .2s}
+#replay:hover{background:#f6b6c2;color:#1d1719;border-color:#f6b6c2}
+#back{position:fixed;left:20px;top:20px;z-index:5;display:none;align-items:center;gap:10px;padding:14px 24px;border:0;border-radius:999px;background:#fff;color:#1d1719;font:900 17px "Noto Sans KR",sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#back:hover{background:#c9506c;color:#fff}
+body.standalone #back{display:flex}
+body.embed #replay{padding:6px 12px;font-size:12px;right:10px;bottom:10px}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <div class="scene" id="s-title">
+    <img class="full" id="titleImg" src="assets/4882cc78.jpg" alt="" style="object-position:50% 12%">
+    <div class="shade"></div>
+    <div class="txt">
+      <span class="reveal kicker">OURÉA TRAVEL · 1박 2일</span>
+      <span class="reveal serif l1">우리답게,</span>
+      <span class="reveal serif l2"><span class="rose">서울</span> 1박 2일</span>
+      <span class="reveal sub">퀴어 커플을 위한 서울 데이트 코스</span>
+    </div>
+  </div>
+
+  <div class="scene place" id="s-p0"></div>
+  <div class="scene place" id="s-p1"></div>
+  <div class="scene place" id="s-p2"></div>
+
+  <div class="scene" id="s-recap">
+    <div class="head"><span class="kicker">PLACES</span><span class="serif">함께 걷고 싶은 세 곳</span></div>
+    <div class="row" id="recapRow"></div>
+  </div>
+
+  <div class="scene" id="s-count">
+    <img class="full" src="https://commons.wikimedia.org/wiki/Special:FilePath/Evening_street_in_Seongsu-dong.jpg?width=1280" alt="" style="filter:blur(14px) saturate(1.05)">
+    <div class="shade"></div>
+    <div class="txt">
+      <span class="kicker" style="margin-bottom:28px">COST</span>
+      <span class="lbl">두 사람의 1박 2일 예상 비용 (예시)</span>
+      <span class="serif num"><span id="countNum">0</span><small>원</small></span>
+      <span class="per" id="countPer">1인 약 166,000원</span>
+    </div>
+  </div>
+
+  <div class="scene" id="s-end">
+    <div class="ph"><img id="endImg" src="assets/27b8113c.jpg" alt=""></div>
+    <div class="txt">
+      <span class="reveal kicker">OURÉA TRAVEL</span>
+      <span class="reveal serif go">지금<br><span class="rose">떠나세요</span></span>
+      <span class="reveal site" id="site"></span>
+      <span class="reveal brand">Ouréa — Wear us, love us</span>
+    </div>
+  </div>
+
+  <div id="glow"></div>
+  <div id="dots"></div>
+  <div id="fade"></div>
+  <div id="credit">장소 사진: Wikimedia Commons — Sgroey, Ethan Doyle White (CC BY-SA 4.0), Striker9498 (CC0), CartoonChess (CC BY-SA 4.0)</div>
+  <div id="bar"></div>
+</div>
+</div>
+<a id="back" href="tour.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>닫기</a>
+<button id="replay" type="button" aria-label="다시보기">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>다시보기
+</button>
+<script>
+// 마지막 장면에 나오는 홈페이지 주소 — 내 GitHub 주소로 바꿔 주세요 (예: 내아이디.github.io)
+var SITE = 'seoghajeong74-cloud.github.io/ourea';
+// 장소 사진: photo에 실제 장소 사진 파일 경로를 넣으면 그 사진이 나와요. 비워 두면 look(룩북 사진)이 대신 나와요.
+var PLACES = [
+  {n:'01', when:'DAY 1 · 오후', name:'해방촌·이태원', line:'골목 산책과 루프탑 노을', photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Haebangchon_itaewon_alley.jpg?width=1280', look:'assets/5effb256.jpg', pos:'50% 30%'},
+  {n:'02', when:'DAY 1 · 밤', name:'남산서울타워', line:'서울 야경과 둘만의 자물쇠', photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Love_Locks_on_Staircase_at_N_Seoul_Tower.jpg?width=1280', look:'assets/af9ad096.jpg', pos:'50% 30%'},
+  {n:'03', when:'DAY 2 · 낮', name:'서울숲·성수', line:'숲길 산책과 성수 카페거리', photo:'https://commons.wikimedia.org/wiki/Special:FilePath/20250513_%EC%84%9C%EC%9A%B8%EC%88%B2_%EC%82%B0%EC%B1%85%EB%A1%9C_1.jpg?width=1280', look:'assets/c77bc4e6.jpg', pos:'50% 30%'}
+];
+var TOTAL = 332000, DURATION = 15;
+
+// ── Tweaks ──────────────────────────────────────────
+var TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "mood": "노을",
+  "motion": "기본",
+  "type": "명조"
+}/*EDITMODE-END*/;
+var MOODS = {
+  '노을':   {bg:'#1d1719', rgb:'29,23,25',   ink:'#fbf5ef', soft:'#eae0da', acc:'#f6b6c2', glow:'255,170,160', dot:'#ffe3e6', blend:'screen'},
+  '밤하늘': {bg:'#141826', rgb:'20,24,38',   ink:'#f4f3fb', soft:'#d6d6ea', acc:'#c9bcf5', glow:'150,160,255', dot:'#fff7d6', blend:'screen'},
+  '봄날':   {bg:'#f7efe9', rgb:'247,239,233', ink:'#2a2024', soft:'#5e4c51', acc:'#c9506c', glow:'255,190,200', dot:'#f3a9b8', blend:'multiply'}
+};
+var TYPES = {
+  '명조':   {disp:'"Gowun Batang",serif', w:700, ds:1, ls:'-.02em'},
+  '손글씨': {disp:'"Nanum Pen Script",cursive', w:400, ds:1.32, ls:'0'},
+  '고딕':   {disp:'"Noto Sans KR",sans-serif', w:900, ds:.92, ls:'-.05em'}
+};
+// 움직임 세기: 사진 확대·흔들림·글자 떠오름·빛망울 속도에 곱해져요
+var MOTIONS = {'잔잔하게': .45, '기본': 1, '설레게': 1.8};
+var M = 1;
+function applyTweaks(t, restart) {
+  var r = document.documentElement.style, m = MOODS[t.mood] || MOODS['노을'], ty = TYPES[t.type] || TYPES['명조'];
+  r.setProperty('--bg', m.bg); r.setProperty('--bg-rgb', m.rgb); r.setProperty('--ink', m.ink); r.setProperty('--soft', m.soft);
+  r.setProperty('--acc', m.acc); r.setProperty('--glow', m.glow); r.setProperty('--dot', m.dot); r.setProperty('--blend', m.blend);
+  r.setProperty('--disp', ty.disp); r.setProperty('--dw', ty.w); r.setProperty('--ds', ty.ds); r.setProperty('--dls', ty.ls);
+  var nm = MOTIONS[t.motion] || 1; if (nm !== M) { M = nm; if (restart && window.__play) window.__play(); }
+}
+applyTweaks(TWEAK_DEFAULTS);
+
+var params = new URLSearchParams(location.search);
+var LOOP = params.get('loop') === '1';
+if (params.get('site')) SITE = params.get('site');
+if (window.self !== window.top) document.body.classList.add('embed');
+if (!LOOP) document.body.classList.add('standalone');
+document.getElementById('back').addEventListener('click', function (e) { if (history.length > 1 && document.referrer) { e.preventDefault(); history.back(); } });
+var $ = function (id) { return document.getElementById(id); };
+$('site').textContent = SITE;
+
+PLACES.forEach(function (p, i) {
+  var src = p.photo || p.look, ppos = p.photo ? '50% 50%' : p.pos;
+  $('s-p' + i).innerHTML =
+    '<img class="blur" src="' + src + '" alt="">' +
+    '<div class="frame"><img src="' + src + '" alt="' + p.name + '" style="object-position:' + ppos + '"></div>' +
+    '<div class="txt"><span class="serif no">' + p.n + '</span><span class="kicker when">' + p.when + '</span>' +
+    '<span class="serif name">' + p.name + '</span><span class="line">' + p.line + '</span><span class="rule"></span></div>';
+  $('recapRow').insertAdjacentHTML('beforeend', '<div class="card"><div class="ph"><img src="' + src + '" alt="" style="object-position:' + ppos + '"></div><span class="serif">' + p.name + '</span></div>');
+});
+
+var dots = $('dots'), DOTS = [];
+for (var d = 0; d < 22; d++) { var el = document.createElement('i'); var s = 4 + Math.random() * 9; el.style.width = el.style.height = s + 'px'; dots.appendChild(el); DOTS.push({el: el, x: Math.random() * 1920, y: Math.random() * 1080, sp: 18 + Math.random() * 40, ph: Math.random() * 6.28, a: .25 + Math.random() * .5}); }
+
+var stage = $('stage');
+function fit() { var k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+
+var clamp = function (x, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a || 0, x)); };
+var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+var eo = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+function win(t, a, b, fi, fo) { return Math.min(fi ? clamp((t - a) / fi) : 1, fo ? clamp((b - t) / fo) : 1); }
+function reveal(el, t0, t) { var k = eo((t - t0) / (.7 / Math.sqrt(M))); el.style.opacity = k; el.style.transform = 'translateY(' + (1 - k) * 34 * M + 'px)'; el.style.filter = 'blur(' + (1 - k) * 8 * Math.min(M, 1.4) + 'px)'; }
+
+var S = {title: $('s-title'), p0: $('s-p0'), p1: $('s-p1'), p2: $('s-p2'), recap: $('s-recap'), count: $('s-count'), end: $('s-end')};
+var titleR = S.title.querySelectorAll('.reveal'), endR = S.end.querySelectorAll('.reveal'), cards = S.recap.querySelectorAll('.card');
+
+function render(t) {
+  // 0~2초: 제목
+  S.title.style.opacity = win(t, 0, 2.25, 0, .4);
+  $('titleImg').style.transform = 'scale(' + (1 + .1 * M - .08 * M * ease(t / 2.4)) + ')';
+  titleR.forEach(function (el, i) { reveal(el, .15 + i * .28, t); });
+
+  // 2~6.5초: 장소 3곳, 1.5초씩 (확대 → 슬라이드 → 살짝 흔들림)
+  [0, 1, 2].forEach(function (i) {
+    var a = 2 + i * 1.5, b = a + 1.5, sc = S['p' + i], u = t - a;
+    sc.style.opacity = win(t, a - .2, b + .2, .4, .4);
+    var frame = sc.querySelector('.frame'), img = frame.querySelector('img'), txt = sc.querySelector('.txt');
+    if (i === 0) { img.style.transform = 'scale(' + (1.02 + .2 * M - .2 * M * ease((u + .2) / 1.9)) + ')'; frame.style.transform = 'none'; }
+    if (i === 1) { var k = eo((u + .2) / .9); frame.style.transform = 'translateX(' + (1 - k) * -90 * M + 'px)'; txt.style.transform = 'translateX(' + (1 - k) * 90 * M + 'px)'; img.style.transform = 'scale(1.06) translateX(' + (u * -12 * M) + 'px)'; }
+    if (i === 2) { frame.style.transform = 'rotate(' + Math.sin(u * 3.2) * 1.4 * M + 'deg) translateY(' + Math.sin(u * 2.4) * 8 * M + 'px)'; img.style.transform = 'scale(1.06)'; }
+    var parts = txt.children; for (var j = 0; j < parts.length; j++) reveal(parts[j], a - .1 + j * .12, t);
+  });
+
+  // 6.5~8초: 세 곳 모아보기
+  S.recap.style.opacity = win(t, 6.3, 8.2, .35, .4);
+  cards.forEach(function (c, i) { var k = eo((t - 6.5 - i * .18) / .6); c.style.opacity = k; c.style.transform = 'translateY(' + (1 - k) * 60 * M + 'px) rotate(' + (1 - k) * (i - 1) * 4 * M + 'deg)'; });
+
+  // 8~12초: 예상 비용 카운트업
+  S.count.style.opacity = win(t, 7.9, 12.2, .4, .4);
+  var c = Math.round(TOTAL * ease(clamp((t - 8.3) / 2.6)) / 1000) * 1000;
+  $('countNum').textContent = c.toLocaleString('ko-KR');
+  var pk = eo((t - 10.9) / .6); $('countPer').style.opacity = pk; $('countPer').style.transform = 'translateY(' + (1 - pk) * 20 + 'px)';
+
+  // 12~15초: 지금 떠나세요 + 홈페이지 주소
+  S.end.style.opacity = win(t, 11.9, 99, .45, 0);
+  $('endImg').style.transform = 'scale(' + (1.02 + .1 * M - .1 * M * ease((t - 11.9) / 3.1)) + ')';
+  endR.forEach(function (el, i) { reveal(el, 12.15 + i * .3, t); });
+
+  // 분위기: 부드러운 빛, 떠다니는 빛망울
+  $('glow').style.transform = 'translate(' + (-300 + t * 70) + 'px,' + (-500 + Math.sin(t * .5) * 120) + 'px)';
+  DOTS.forEach(function (p) { var y = ((p.y - t * p.sp * M) % 1080 + 1080) % 1080; p.el.style.transform = 'translate(' + (p.x + Math.sin(t * .8 + p.ph) * 26 * M) + 'px,' + y + 'px)'; p.el.style.opacity = p.a * (.6 + .4 * Math.sin(t * 1.3 + p.ph)); });
+  $('fade').style.opacity = 1 - clamp(t / .5);
+  $('bar').style.width = (clamp(t / DURATION) * 100) + '%';
+}
+
+var start = 0, raf = 0;
+function tick(now) {
+  var t = (now - start) / 1000;
+  if (t >= DURATION) { render(DURATION - .001); if (LOOP && t >= DURATION + 2) start = now; }
+  else render(t);
+  raf = requestAnimationFrame(tick);
+}
+function play() { cancelAnimationFrame(raf); start = performance.now(); raf = requestAnimationFrame(tick); }
+window.__play = play;
+$('replay').addEventListener('click', play);
+render(0);
+
+var imgs = Array.prototype.slice.call(document.images).map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); });
+var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+Promise.race([Promise.all(imgs.concat([fonts])), new Promise(function (r) { setTimeout(r, 2500); })]).then(play);
+
+function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+if (!LOOP) {
+  loadScript('https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js')
+    .then(function () { return loadScript('https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js'); })
+    .then(function () { return loadScript('https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js'); })
+    .then(function () { return fetch('tweaks-panel.jsx').then(function (r) { if (!r.ok) throw 0; return r.text(); }); })
+    .then(function (src) {
+      (0, eval)(Babel.transform(src, {presets: ['react']}).code);
+      var e = React.createElement;
+      function Panel() {
+        var st = useTweaks(TWEAK_DEFAULTS), t = st[0], setTweak = st[1];
+        var first = React.useRef(true);
+        React.useEffect(function () { applyTweaks(t, !first.current); first.current = false; }, [t.mood, t.motion, t.type]);
+        return e(TweaksPanel, null,
+          e(TweakSection, {label: '분위기'}),
+          e(TweakRadio, {label: '무드', value: t.mood, options: ['노을', '밤하늘', '봄날'], onChange: function (v) { setTweak('mood', v); }}),
+          e(TweakSection, {label: '연출'}),
+          e(TweakRadio, {label: '움직임', value: t.motion, options: ['잔잔하게', '기본', '설레게'], onChange: function (v) { setTweak('motion', v); }}),
+          e(TweakRadio, {label: '글씨체', value: t.type, options: ['명조', '손글씨', '고딕'], onChange: function (v) { setTweak('type', v); }}),
+          e(TweakButton, {label: '처음부터 다시보기', onClick: play}));
+      }
+      var host = document.createElement('div'); document.body.appendChild(host);
+      ReactDOM.createRoot(host).render(e(Panel));
+    })
+    .catch(function () {});
+}
+</script>
+</body>
+</html>

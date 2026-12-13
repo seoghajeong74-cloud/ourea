@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리답게, 서울 1박 2일 — Ouréa Travel</title>
+<script src="site-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3ef;--paper:#fffaf6;--blush:#f6e4e2;--ink:#2a2224;--muted:#6e5f62;--line:#e3d6d2;--rose:#c9506c;--rose-soft:#f6b6c2;--night:#1d1719}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:var(--rose)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.serif{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.02em}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--rose)}
+.ex{font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:clamp(30px,3.6vw,46px)}
+
+/* top */
+.top{position:sticky;top:0;z-index:10;background:rgba(248,243,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.home:hover{border-color:var(--rose)}
+.brand{font-family:"Gowun Batang",serif;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.brand small{font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--rose);margin-left:6px}
+.top nav{display:flex;gap:18px;font-size:14px;font-weight:500}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{margin:0;font-size:18px;color:var(--muted);max-width:480px;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:700}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:700;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage .a{position:absolute;left:0;top:0;width:68%;height:88%;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 24px 60px rgba(42,34,36,.16)}
+.collage .b{position:absolute;right:0;bottom:0;width:46%;height:52%;border-radius:20px;overflow:hidden;border:8px solid var(--bg);box-shadow:0 18px 40px rgba(42,34,36,.16)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .note{position:absolute;right:4%;top:8%;font-family:"Gowun Batang",serif;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--rose);transform:rotate(4deg);text-align:right}
+
+/* promo */
+.promo{padding:clamp(56px,7vw,96px) 0;background:var(--night);color:#fbf5ef}
+.promo .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.promo h2{color:#fbf5ef}
+.promo p{color:#d8ccc8;margin:14px 0 22px}
+.promo .kicker{color:var(--rose-soft)}
+.video{grid-column:span 2;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video:fullscreen{border-radius:0;background:#000}
+.fs-close{display:none;position:absolute;top:24px;right:24px;z-index:2147483647;align-items:center;gap:10px;padding:16px 26px;border:0;border-radius:999px;background:#fff;color:#1d1719;font:900 18px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.fs-close:hover{background:#c9506c;color:#fff}
+.video:fullscreen .fs-close{display:flex}
+.video:-webkit-full-screen .fs-close{display:flex}
+.video:-webkit-full-screen{border-radius:0;background:#000}
+@media (max-width:760px){.video{grid-column:auto}}
+.promo .btn{border-color:#fbf5ef;color:#fbf5ef}
+.promo .btn:hover{background:#fbf5ef;color:var(--night)}
+
+/* sections */
+section.block{padding:clamp(64px,8vw,112px) 0}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(32px,4vw,48px)}
+.head p{margin:0;color:var(--muted)}
+.center{text-align:center;align-items:center}
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,36px)}
+.place{display:flex;flex-direction:column;gap:14px}
+.place .ph{position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:var(--blush)}
+.place .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.place:hover .ph img{transform:scale(1.04)}
+.place .no{position:absolute;left:18px;bottom:16px;font-family:"Gowun Batang",serif;font-size:44px;font-weight:700;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.place .when{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--rose)}
+.place h3{font-size:28px}
+.place p{margin:0;color:var(--muted);text-wrap:pretty}
+.place .look{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.place .look img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+
+.place .kw{display:flex;flex-wrap:wrap;gap:6px}
+.place .kw span{font-size:12.5px;font-weight:700;color:var(--rose);background:var(--paper);border:1px solid var(--rose-soft);padding:4px 10px;border-radius:999px}
+.place .info{margin:0;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.place .info div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.place .info div+div{padding-top:14px;border-top:1px dashed var(--line)}
+.place .info dt{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--rose);padding-top:3px;line-height:1.4}
+.place .info dd{margin:0;font-size:14px;line-height:1.65}
+.place .info small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.place .info ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.place .info ul.good{list-style:none;padding:0}
+.place .info ul.good li{position:relative;padding-left:20px}
+.place .info ul.good li::before{content:"♥";position:absolute;left:0;top:0;color:var(--rose);font-size:12px}
+.place .maplink{align-self:flex-start;font-size:13px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+/* locations */
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-bottom:clamp(28px,4vw,40px);background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.route .rstop{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 24px}
+.route .rstop+.stop{border-left:1px solid var(--line)}
+.route .n{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Gowun Batang",serif;font-weight:700}
+.route .rstop b{font-size:18px}
+.route .rstop span{font-size:13px;color:var(--muted)}
+.route .mv{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--rose)}
+.loctable{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:18px;overflow:hidden}
+.loctable th,.loctable td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.loctable th{font-size:12px;letter-spacing:.06em;color:var(--muted);background:var(--blush);white-space:nowrap}
+.loctable td b{font-size:15px}
+.loctable .tags{display:flex;flex-wrap:wrap;gap:4px}
+.loctable .tags span{font-size:12px;color:var(--rose);font-weight:700}
+.loctable a{font-weight:700;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.tblwrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line)}
+@media (max-width:720px){.route .rstop+.stop{border-left:0;border-top:1px solid var(--line)}}
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(12px,2vw,20px)}
+.moment{margin:0;display:flex;flex-direction:column;gap:10px}
+.moment .ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--blush)}
+.moment img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.moment:hover img{transform:scale(1.04)}
+.moment figcaption{display:flex;flex-direction:column;gap:2px}
+.moment b{font-size:16px}
+.moment span{font-size:13px;color:var(--muted)}
+.credits{min-width:0;max-width:100%;font-size:12px;line-height:1.7;color:var(--muted);padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.credits .ct{font-size:13px;color:var(--ink)}
+.credits .cn{margin:0;font-size:12px;line-height:1.8}
+.credits .cn b{color:var(--ink)}
+.cguide{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink)}
+.cguide>b{font-size:13px}
+.cguide ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.cguide ul b{color:var(--ink)}
+.ctwrap{max-width:100%;min-width:0;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.ctable{width:100%;min-width:640px;border-collapse:collapse;font-size:12.5px}
+.ctable th,.ctable td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.ctable tr:last-child td{border-bottom:0}
+.ctable th{background:var(--blush);color:var(--ink);font-size:12px;white-space:nowrap}
+.ctable td b,.ctable td b a{color:var(--ink)}
+.ctable small{font-size:11.5px}
+.ctable td:last-child,.ctable th:last-child{text-align:left}
+.loctable td:last-child,.loctable th:last-child{text-align:left}
+.credits a{color:var(--muted);text-decoration:underline}
+
+/* schedule */
+.sched{background:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,4vw,56px)}
+.day h3{display:flex;align-items:baseline;gap:12px;font-size:30px;padding-bottom:16px}
+.day h3 small{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.stop{position:relative;display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0}
+.stop::before{content:"";position:absolute;left:-27px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--rose)}
+.stop time{font-size:15px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums}
+.stop b{display:block;font-size:16px}
+.stop span{font-size:14px;color:var(--muted)}
+
+/* cost */
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:stretch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:15px 4px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;font-size:17px;border-bottom:0}
+.total{border-radius:24px;background:var(--blush);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.total .big{font-family:"Gowun Batang",serif;font-size:clamp(46px,6vw,72px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.total .per{font-size:17px;font-weight:700;color:var(--rose)}
+.total small{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ask */
+.ask{position:relative;overflow:hidden;color:#fff;padding:clamp(72px,10vw,140px) 0}
+.ask>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.ask::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,23,25,.82) 0%,rgba(29,23,25,.45) 60%,rgba(29,23,25,.2) 100%)}
+.ask .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ask h2{color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.25}
+.ask p{margin:0;font-size:17px;color:#f3e9e6;max-width:460px}
+.ask .btn{border-color:#fff;color:#fff}
+.ask .btn.solid{background:#fff;color:var(--ink)}
+.ask .btn.solid:hover{background:var(--rose-soft);border-color:var(--rose-soft);color:var(--ink)}
+.ask .btn.ghost:hover{background:#fff;color:var(--ink)}
+footer{padding:28px 0 40px;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:600px){.top nav a:first-child{display:none}}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="home" href="index.html">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>홈으로
+</a>
+<span class="brand">Ouréa<small>TRAVEL</small></span>
+<nav><a href="#course">코스</a><a href="#locations">위치</a><a href="#promo">홍보 영상</a></nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<div class="hero-text">
+<span class="kicker">OURÉA TRAVEL · 퀴어 커플 1박 2일</span>
+<h1 class="serif">우리답게,<br><em>서울</em> 1박 2일</h1>
+<p>눈치 보지 않고 나란히 걷기 좋은 서울의 거리 세 곳을, 이틀의 데이트 코스로 담았어요.</p>
+<div class="chips"><span>1박 2일</span><span>추천 장소 3곳</span><span>2인 332,000원 (예시)</span></div>
+<div class="cta">
+<a class="btn solid" href="#course">코스 보기 <span aria-hidden="true">↓</span></a>
+<a class="btn ghost" href="#promo">홍보 영상 보기</a>
+</div>
+</div>
+<div class="collage">
+<div class="a"><img src="assets/4882cc78.jpg" alt="나란히 기대어 선 두 사람"></div>
+<div class="b"><img src="assets/b373c5f2.jpg" alt="머플러를 함께 두른 두 사람"></div>
+<span class="note">둘이라서<br>더 좋은 이틀</span>
+</div>
+</div>
+</section>
+
+<section class="promo" id="promo">
+<div class="wrap">
+<div>
+<span class="kicker">PROMO FILM · 15초</span>
+<h2 class="serif" style="margin-top:10px">영상으로 먼저<br>떠나 볼까요</h2>
+<p>세 곳의 장소와 예상 비용을 15초에 담았어요.</p>
+<a class="btn" href="promo.html" id="bigBtn">크게 보기 ⤢</a>
+</div>
+<div class="video" id="videoBox"><iframe src="promo.html?loop=1" allow="fullscreen" allowfullscreen title="우리답게, 서울 1박 2일 홍보 영상" loading="lazy"></iframe><button type="button" class="fs-close" id="fsClose" aria-label="전체 화면 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>닫기</button></div>
+</div>
+</section>
+
+<section class="block" id="course">
+<div class="wrap">
+<div class="head center">
+<span class="kicker">PLACES</span>
+<h2 class="serif">함께 걷고 싶은 세 곳</h2>
+<p>장소마다 어울리는 Ouréa 페어룩도 함께 골라 두었어요.</p>
+</div>
+<div class="places">
+<article class="place">
+<div class="ph"><img data-place="haebangchon" src="assets/5effb256.jpg" alt="해방촌·이태원" style="object-position:50% 25%"><span class="no">01</span></div>
+<span class="when">DAY 1 · 오후</span>
+<h3 class="serif">해방촌·이태원</h3>
+<p>서로 다른 사람들이 자연스럽게 섞이는 동네. 골목 산책과 루프탑 노을을 함께 봐요.</p>
+<div class="kw"><span>#다양성</span><span>#루프탑 노을</span><span>#골목 산책</span><span>#세계 음식</span><span>#퀴어 친화</span></div>
+<dl class="info">
+<div><dt>위치</dt><dd>서울 용산구 이태원동 · 용산2가동(해방촌)<br><small>6호선 이태원역 1·4번 출구, 녹사평역 2번 출구 · 해방촌은 녹사평역에서 언덕길 도보 약 15분</small></dd></div>
+<div><dt>추천 이유</dt><dd><ul><li>오래전부터 외국인과 여러 문화가 섞여 온 동네라, 둘이 손잡고 걸어도 시선이 덜 느껴져요</li><li>퀴어 친화적인 바와 가게가 모여 있어 처음 함께 여행하는 커플도 편하게 들를 수 있어요</li></ul></dd></div>
+<div><dt>이런 점이<br>좋아요</dt><dd><ul class="good"><li>해방촌 신흥시장 골목의 작은 카페·바·소품숍</li><li>언덕 위 루프탑에서 남산서울타워와 노을을 함께 보기</li><li>이태원 거리의 세계 음식으로 점심 고르기</li><li>남산서울타워까지 버스로 바로 이어지는 동선</li></ul></dd></div>
+</dl>
+<a class="maplink" href="https://map.naver.com/p/search/%ED%95%B4%EB%B0%A9%EC%B4%8C%20%EC%8B%A0%ED%9D%A5%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a>
+<span class="look"><img src="assets/5effb256.jpg" alt="">이날의 페어룩 — LOOK 01 캠퍼스 데이트</span>
+</article>
+<article class="place">
+<div class="ph"><img data-place="namsan" src="assets/af9ad096.jpg" alt="남산서울타워" style="object-position:50% 25%"><span class="no">02</span></div>
+<span class="when">DAY 1 · 밤</span>
+<h3 class="serif">남산서울타워</h3>
+<p>서울 야경이 한눈에 보이는 전망대. 둘만의 자물쇠를 남기기 좋아요.</p>
+<div class="kw"><span>#야경</span><span>#사랑의 자물쇠</span><span>#전망대</span><span>#케이블카</span><span>#서울 랜드마크</span></div>
+<dl class="info">
+<div><dt>위치</dt><dd>서울 용산구 남산공원길 105<br><small>해방촌·이태원에서 남산순환버스 01번 · 명동 쪽에서는 남산 케이블카</small></dd></div>
+<div><dt>추천 이유</dt><dd><ul><li>해방촌에서 가까워 첫날 저녁 일정으로 자연스럽게 이어져요</li><li>서울 한가운데라 도시 야경을 사방으로 내려다볼 수 있어요</li></ul></dd></div>
+<div><dt>이런 점이<br>좋아요</dt><dd><ul class="good"><li>전망대에서 서울 야경 360° 감상</li><li>둘만의 자물쇠에 날짜와 이니셜 남기기</li><li>남산 산책로를 따라 걸어 내려오는 밤 산책</li><li>실내 전망대라 날씨가 추워도 데이트 가능</li></ul></dd></div>
+</dl>
+<a class="maplink" href="https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a>
+<span class="look"><img src="assets/af9ad096.jpg" alt="">이날의 페어룩 — LOOK 07 시티 나이트</span>
+</article>
+<article class="place">
+<div class="ph"><img data-place="seongsu" src="assets/c77bc4e6.jpg" alt="서울숲·성수" style="object-position:50% 25%"><span class="no">03</span></div>
+<span class="when">DAY 2 · 낮</span>
+<h3 class="serif">서울숲·성수</h3>
+<p>숲길 산책을 마치고 성수동 카페거리와 편집숍까지 걸어서 이어가요.</p>
+<div class="kw"><span>#숲 산책</span><span>#브런치</span><span>#편집숍</span><span>#팝업스토어</span><span>#감성 카페</span></div>
+<dl class="info">
+<div><dt>위치</dt><dd>서울 성동구 뚝섬로 273(서울숲) · 성수동 카페거리<br><small>수인분당선 서울숲역 3번 출구 · 2호선 성수역 3번 출구, 서울숲↔카페거리 도보 약 15분</small></dd></div>
+<div><dt>추천 이유</dt><dd><ul><li>넓은 숲길이라 아침에 조용히 걸으며 이야기 나누기 좋아요</li><li>숲에서 카페거리·편집숍까지 걸어서 이어져 이동 부담이 적어요</li></ul></dd></div>
+<div><dt>이런 점이<br>좋아요</dt><dd><ul class="good"><li>서울숲 보드워크·잔디밭에서 쉬어 가기</li><li>오래된 공장 건물을 고친 카페에서 브런치</li><li>편집숍과 팝업스토어에서 서로 옷 골라 주기</li><li>여행 마지막 날 사진 남기기 좋은 거리 그래피티</li></ul></dd></div>
+</dl>
+<a class="maplink" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a>
+<span class="look"><img src="assets/c77bc4e6.jpg" alt="">이날의 페어룩 — LOOK 02 주말 산책</span>
+</article>
+</div>
+</div>
+</section>
+
+<section class="block" id="locations" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<span class="kicker">LOCATIONS</span>
+<h2 class="serif">위치 한눈에 보기</h2>
+<p>세 곳 모두 서울 지하철과 버스로 갈 수 있어요. 이동 순서와 주소, 가까운 역을 정리했어요.</p>
+</div>
+<div class="route">
+<div class="rstop"><span class="n">1</span><b>해방촌·이태원</b><span>용산구 · DAY 1 오후</span><span class="mv">→ 남산순환버스 01번 약 20분</span></div>
+<div class="rstop"><span class="n">2</span><b>남산서울타워</b><span>용산구 · DAY 1 밤</span><span class="mv">→ 숙소(해방촌) 1박 후 지하철 약 40분</span></div>
+<div class="rstop"><span class="n">3</span><b>서울숲·성수</b><span>성동구 · DAY 2 낮</span><span class="mv">여행 마무리</span></div>
+</div>
+<div class="tblwrap"><table class="loctable">
+<thead><tr><th>No.</th><th>장소</th><th>주소</th><th>가까운 역 · 교통</th><th>일정</th><th>키워드</th><th>지도</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><b>해방촌·이태원</b><br><span style="font-size:12.5px;color:var(--muted)">서울 용산구</span></td><td>서울 용산구 이태원동 · 용산2가동</td><td>6호선 이태원역 · 녹사평역</td><td style="white-space:nowrap">DAY 1 오후</td><td><div class="tags"><span>#다양성</span><span>#루프탑 노을</span><span>#골목 산책</span><span>#세계 음식</span><span>#퀴어 친화</span></div></td><td><a href="https://map.naver.com/p/search/%ED%95%B4%EB%B0%A9%EC%B4%8C%20%EC%8B%A0%ED%9D%A5%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">지도 ↗</a></td></tr>
+<tr><td>02</td><td><b>남산서울타워</b><br><span style="font-size:12.5px;color:var(--muted)">서울 용산구</span></td><td>서울 용산구 남산공원길 105</td><td>남산순환버스 01번 · 남산 케이블카</td><td style="white-space:nowrap">DAY 1 밤</td><td><div class="tags"><span>#야경</span><span>#사랑의 자물쇠</span><span>#전망대</span><span>#케이블카</span><span>#서울 랜드마크</span></div></td><td><a href="https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C" target="_blank" rel="noopener">지도 ↗</a></td></tr>
+<tr><td>03</td><td><b>서울숲·성수</b><br><span style="font-size:12.5px;color:var(--muted)">서울 성동구</span></td><td>서울 성동구 뚝섬로 273 · 성수동 카페거리</td><td>수인분당선 서울숲역 · 2호선 성수역</td><td style="white-space:nowrap">DAY 2 낮</td><td><div class="tags"><span>#숲 산책</span><span>#브런치</span><span>#편집숍</span><span>#팝업스토어</span><span>#감성 카페</span></div></td><td><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2" target="_blank" rel="noopener">지도 ↗</a></td></tr>
+</tbody>
+</table></div>
+<p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">* 이동 시간은 평일 낮 기준 대략적인 예상 시간이에요. 출발 전 지도 앱에서 다시 확인해 주세요.</p>
+</div>
+</section>
+
+<section class="block" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<span class="kicker">MOMENTS</span>
+<h2 class="serif">이런 순간을 함께해요</h2>
+<p>코스 곳곳에서 둘이 해 볼 만한 것들이에요.</p>
+</div>
+<div class="moments">
+<figure class="moment"><div class="ph"><img src="assets/place-seongsu-cafe.jpg" alt="이태원 거리" loading="lazy"></div><figcaption><b>이태원 거리 걷기</b><span>DAY 1 · 점심 먹고 천천히</span></figcaption></figure>
+<figure class="moment"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haebangchon_itaewon_alley_2.jpg?width=1280" alt="해방촌 골목" loading="lazy"></div><figcaption><b>해방촌 언덕 골목 산책</b><span>DAY 1 · 카페와 편집숍 구경</span></figcaption></figure>
+<figure class="moment"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Love_Locks_on_a_Tree-shaped_Structure_at_the_N_Seoul_Tower.jpg?width=1280" alt="남산서울타워 사랑의 자물쇠" loading="lazy"></div><figcaption><b>둘만의 자물쇠 걸기</b><span>DAY 1 · 남산서울타워 야경</span></figcaption></figure>
+<figure class="moment"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seoul_Forest_boardwalk_with_tables.jpg?width=1280" alt="서울숲 보드워크" loading="lazy"></div><figcaption><b>서울숲 보드워크에서 쉬어 가기</b><span>DAY 2 · 오전 산책</span></figcaption></figure>
+<figure class="moment"><div class="ph"><img src="assets/place-itaewon-street.jpg" alt="성수동 카페" loading="lazy"></div><figcaption><b>성수 카페거리 브런치</b><span>DAY 2 · 점심과 커피</span></figcaption></figure>
+<figure class="moment"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Graffiti_art_in_Seongsu-dong.jpg?width=1280" alt="성수동 그래피티" loading="lazy"></div><figcaption><b>성수 골목 벽화 앞에서 사진</b><span>DAY 2 · 오후 구경</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="block sched">
+<div class="wrap">
+<div class="head">
+<span class="kicker">SCHEDULE</span>
+<h2 class="serif">1박 2일 일정</h2>
+<p>시간은 모두 예시예요. 두 사람의 속도에 맞춰 바꿔 주세요.</p>
+</div>
+<div class="days">
+<div class="day">
+<h3 class="serif">Day 1 <small>해방촌·이태원 → 남산서울타워</small></h3>
+<div class="tl">
+<div class="stop"><time>13:00</time><div><b>이태원역 도착 · 점심</b><span>세계 음식 골목에서 서로 처음 먹어 보는 메뉴 고르기</span></div></div>
+<div class="stop"><time>15:00</time><div><b>해방촌 골목 산책</b><span>신흥시장과 언덕길 카페, 작은 편집숍 구경</span></div></div>
+<div class="stop"><time>17:30</time><div><b>루프탑에서 노을</b><span>남산과 시내가 한눈에 보이는 해방촌 루프탑</span></div></div>
+<div class="stop"><time>19:30</time><div><b>남산서울타워 야경</b><span>전망대에서 야경 보고 자물쇠 남기기</span></div></div>
+<div class="stop"><time>22:00</time><div><b>숙소 체크인</b><span>해방촌 인근 게스트하우스 (예시)</span></div></div>
+</div>
+</div>
+<div class="day">
+<h3 class="serif">Day 2 <small>서울숲·성수</small></h3>
+<div class="tl">
+<div class="stop"><time>10:00</time><div><b>체크아웃 · 서울숲 이동</b><span>지하철로 서울숲역까지</span></div></div>
+<div class="stop"><time>10:30</time><div><b>서울숲 산책</b><span>숲길 걷고 잔디밭에서 쉬어 가기</span></div></div>
+<div class="stop"><time>13:00</time><div><b>성수동 점심 · 카페</b><span>카페거리에서 브런치와 커피</span></div></div>
+<div class="stop"><time>15:00</time><div><b>편집숍 · 팝업 구경</b><span>서로에게 어울리는 옷 골라 주기</span></div></div>
+<div class="stop"><time>17:00</time><div><b>여행 마무리</b><span>다음 데이트 날짜 정하기</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap">
+<div class="head">
+<span class="kicker">COST</span>
+<h2 class="serif">2인 기준 예상 비용</h2>
+<p>아래 금액은 모두 예시예요. 실제 요금은 방문 전에 꼭 확인해 주세요.</p>
+</div>
+<div class="cost">
+<table>
+<thead><tr><th>항목</th><th>2인 금액 (예시)</th></tr></thead>
+<tbody>
+<tr><td>숙소 1박 (게스트하우스)</td><td>100,000원</td></tr>
+<tr><td>식사 4끼</td><td>120,000원</td></tr>
+<tr><td>카페 · 간식</td><td>40,000원</td></tr>
+<tr><td>남산서울타워 전망대 · 자물쇠</td><td>52,000원</td></tr>
+<tr><td>교통 (지하철 · 버스 · 택시)</td><td>20,000원</td></tr>
+</tbody>
+<tfoot><tr><td>합계</td><td>332,000원</td></tr></tfoot>
+</table>
+<div class="total">
+<span class="kicker">TOTAL · 예시</span>
+<span class="big">332,000원</span>
+<span class="per">1인 약 166,000원</span>
+<small>1박 2일 · 2인 기준 · 쇼핑 비용 제외</small>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ask">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Evening_street_in_Seongsu-dong.jpg?width=1280" alt="성수동 저녁 거리" style="object-position:50% 50%">
+<div class="wrap">
+<span class="kicker" style="color:var(--rose-soft)">CONTACT</span>
+<h2 class="serif">코스가 궁금하다면,<br>편하게 물어봐 주세요</h2>
+<p>일정 조정, 숙소 분위기, 데이트룩 추천까지 답해 드려요.</p>
+<div class="cta">
+<a class="btn solid" href="mailto:seoghajeong74@gmail.com?subject=%5B%EC%97%AC%ED%96%89%20%EB%AC%B8%EC%9D%98%5D%20%EC%84%9C%EC%9A%B8%201%EB%B0%95%202%EC%9D%BC%20%EC%BD%94%EC%8A%A4">문의하기 →</a>
+<a class="btn ghost" href="index.html">Ouréa 쇼핑하러 가기</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span>© Ouréa — Wear us, love us</span>
+<span>이 페이지의 가격과 시간은 모두 예시입니다.</span>
+</div>
+<div class="wrap" style="margin-top:20px">
+<div class="credits">
+<b class="ct">사진 출처 · 저작권 표기</b>
+<div class="cguide"><b>출처 표기 읽는 법</b><ul>
+<li><b>찍은 사람 / 출처</b> — 사진을 처음 찍었거나 올린 사람(닉네임)과 사진을 찾은 곳이에요.</li>
+<li><b>Wikimedia Commons</b> — 누구나 무료로 쓸 수 있게 사진을 모아 둔 공개 사진 사이트예요. 사진 이름을 누르면 원본을 볼 수 있어요.</li>
+<li><b>CC BY-SA 4.0</b> — “찍은 사람 이름을 밝히면 자유롭게 써도 된다”는 사용 허락 조건이에요. <b>CC0</b> — 아무 조건 없이 써도 되는 사진이에요.</li>
+</ul></div>
+<div class="ctwrap"><table class="ctable"><thead><tr><th>사진</th><th>쓰인 곳</th><th>찍은 사람 / 출처</th><th>사용 조건</th></tr></thead><tbody>
+<tr><td><b>해방촌 노을</b></td><td>코스 01 해방촌·이태원 대표 사진</td><td>인스타그램 @da_n_i_<br><small>네이버 이미지 검색으로 찾음</small></td><td>네이버에서 찾은 사진 · 수업 과제용으로만 사용</td></tr>
+<tr><td><b>이태원 거리</b></td><td>‘이런 순간’ — 이태원 거리 걷기</td><td>네이버 블로그 xaetiger<br><small>xaetiger.blog.me</small></td><td>네이버에서 찾은 사진 · 수업 과제용으로만 사용</td></tr>
+<tr><td><b>성수 카페거리</b></td><td>‘이런 순간’ — 성수 카페거리 브런치</td><td>네이버 이미지 검색<br><small>네이버</small></td><td>네이버에서 찾은 사진 · 수업 과제용으로만 사용</td></tr>
+<tr><td><b><a href="https://commons.wikimedia.org/wiki/File:Haebangchon_itaewon_alley_2.jpg" target="_blank" rel="noopener">해방촌 골목</a></b></td><td>‘이런 순간’ — 해방촌 골목</td><td>Sgroey<br><small>Wikimedia Commons</small></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> — 찍은 사람 이름을 밝히면 무료로 사용 가능</td></tr>
+<tr><td><b><a href="https://commons.wikimedia.org/wiki/File:Love_Locks_on_a_Tree-shaped_Structure_at_the_N_Seoul_Tower.jpg" target="_blank" rel="noopener">남산타워 사랑의 자물쇠 (나무 모양 · 계단)</a></b></td><td>코스 02 · ‘이런 순간’ — 자물쇠 걸기</td><td>Ethan Doyle White<br><small>Wikimedia Commons</small></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> — 찍은 사람 이름을 밝히면 무료로 사용 가능</td></tr>
+<tr><td><b><a href="https://commons.wikimedia.org/wiki/File:20250513_서울숲_산책로_1.jpg" target="_blank" rel="noopener">서울숲 산책로</a></b></td><td>코스 03 · 홍보 영상</td><td>Striker9498<br><small>Wikimedia Commons</small></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ko" target="_blank" rel="noopener">CC0 1.0</a> — 조건 없이 누구나 무료로 사용 가능</td></tr>
+<tr><td><b><a href="https://commons.wikimedia.org/wiki/File:Seoul_Forest_boardwalk_with_tables.jpg" target="_blank" rel="noopener">서울숲 보드워크</a></b></td><td>‘이런 순간’ — 서울숲 쉬어 가기</td><td>CartoonChess<br><small>Wikimedia Commons</small></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> — 찍은 사람 이름을 밝히면 무료로 사용 가능</td></tr>
+<tr><td><b><a href="https://commons.wikimedia.org/wiki/File:Graffiti_art_in_Seongsu-dong.jpg" target="_blank" rel="noopener">성수 저녁 거리 · 그래피티</a></b></td><td>‘이런 순간’ · 홍보 영상</td><td>CartoonChess<br><small>Wikimedia Commons</small></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> — 찍은 사람 이름을 밝히면 무료로 사용 가능</td></tr>
+<tr><td><b>모델 · 페어룩 사진</b></td><td>장소별 페어룩 · 상단 사진</td><td>ChatGPT (OpenAI)<br><small>AI 이미지 생성</small></td><td>AI 생성 이미지 — 실존 인물이 아닌 AI로 만든 이미지</td></tr>
+</tbody></table></div>
+<p class="cn"><b>제작 도구</b> · 페이지와 홍보 영상은 생성형 AI(Anthropic Claude)를 활용해 코드로 만들었어요. 글꼴: Noto Sans KR, Gowun Batang (Google Fonts, 무료 글꼴).<br>* 사진은 화면에 맞게 잘라 사용했어요. 모든 사진은 수업 과제(비상업적 목적)로만 사용하며, 저작권자가 요청하면 바로 삭제하겠습니다.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// 유튜브 링크가 있으면 영상 칸을 유튜브로 바꿔요 (site-config.js에서 설정)
+(function () {
+  var url = String(window.OUREA_YOUTUBE || '').trim();
+  var m = url.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+  var id = m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url) ? url : '');
+  if (!id) return;
+  var f = document.querySelector('#videoBox iframe');
+  f.src = 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1';
+  f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  var big = document.getElementById('bigBtn'); if (big) big.href = 'https://youtu.be/' + id;
+})();
+// 장소 사진: 실제 장소 사진 파일 경로를 넣으면 룩북 사진 대신 그 사진이 나와요.
+var PLACE_PHOTOS = {haebangchon: 'assets/place-haebangchon.jpg', namsan: 'https://commons.wikimedia.org/wiki/Special:FilePath/Love_Locks_on_Staircase_at_N_Seoul_Tower.jpg?width=1280', seongsu: 'https://commons.wikimedia.org/wiki/Special:FilePath/20250513_%EC%84%9C%EC%9A%B8%EC%88%B2_%EC%82%B0%EC%B1%85%EB%A1%9C_1.jpg?width=1280'};
+document.querySelectorAll('[data-place]').forEach(function (img) {
+  var src = PLACE_PHOTOS[img.dataset.place];
+  if (src) { img.src = src; img.style.objectPosition = '50% 50%'; }
+});
+
+document.getElementById('fsClose').addEventListener('click', function () {
+  var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) ex.call(document);
+});
+// 크게 보기: 영상 칸을 전체 화면으로 (지원 안 되면 같은 창에서 영상 페이지 열기)
+document.getElementById('bigBtn').addEventListener('click', function (e) {
+  var box = document.getElementById('videoBox');
+  var fs = box.requestFullscreen || box.webkitRequestFullscreen;
+  if (fs) { e.preventDefault(); try { var r = fs.call(box); if (r && r.catch) r.catch(function () { location.href = 'promo.html'; }); } catch (err) { location.href = 'promo.html'; } }
+});
+</script>
+</body>
+</html>
